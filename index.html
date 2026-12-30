@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xaelectro</title>
+<meta name="description" content="Belajar listrik, panel, PLC, dan instrumentasi dari Dasar sampai Expert dengan menghidupkan pabrik.">
+<meta name="theme-color" content="#0e2a3f">
+<meta property="og:title" content="Xaelectro">
+<meta property="og:description" content="Hidupkan pabriknya, kuasai listrik, PLC, dan instrumentasi. 96 misi dari Dasar sampai Expert.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://roboibermana-creator.github.io/xaelectro/">
+<meta property="og:image" content="https://roboibermana-creator.github.io/xaelectro/sampul.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png">
+<style>
+@font-face{font-family:Judul;src:url(fonts/judul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Teks;src:url(fonts/teks.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--n:#0e2a3f;--o:#f58a2c;--k:#ffd166;--t:#1f8a8c;--l:#e6f3f2;--p:#fff;--g:#a9c6cf;--h:#1d7a48;--m:#b93419;--s:#456477;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--l);color:var(--n);font:17px/1.5 Teks,system-ui,sans-serif}
+h1,h2,h3,.jd{font-family:Judul,Teks,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:5px}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1457a8;outline-offset:3px;border-radius:6px}
+.app{display:flex;min-height:100vh}
+.sisi{width:220px;flex:none;background:var(--n);color:#d5e6ee;padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sisi svg.logo{width:170px;display:block;margin:0 auto}
+.sisi nav{display:flex;flex-direction:column;gap:5px}
+.sisi nav a{display:flex;gap:12px;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.sisi nav a:hover{background:#1a3d57}
+.sisi nav a.on{background:var(--o);color:var(--n)}
+.sisi nav b{margin-left:auto;background:var(--k);color:var(--n);border-radius:10px;padding:0 8px;font-size:15px}
+.sisi .aku{margin-top:auto;padding:0 8px;font-size:16px}.sisi .aku b{display:block;color:#fff;font:400 20px Judul}
+nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+main{flex:1;min-width:0;padding:24px;max-width:1280px;margin:0 auto}
+main:focus{outline:0}
+.atas{display:none}
+.kt{background:var(--p);border-radius:18px;padding:22px}
+.dua{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.tum{display:flex;flex-direction:column;gap:16px}
+.brs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{border:0;border-radius:10px;background:var(--n);color:#fff;min-height:50px;padding:0 22px;font-weight:600;font-size:18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.tb:hover{background:#1a3d57}.tb.o{background:var(--o);color:var(--n)}.tb.o:hover{background:#ffa14d}
+.tb.g{background:transparent;box-shadow:inset 0 0 0 2px var(--n);color:var(--n)}.tb.g:hover{background:#dbeae9}
+.tb:disabled{opacity:.45;cursor:default}
+.lebar{width:100%}
+.misi1{background:var(--o);border-radius:18px;padding:22px}.misi1 h1{font-size:29px;margin:4px 0 10px}
+.sm{font-size:16px;color:var(--s)}
+.kosong{color:var(--s)}
+.gedung{display:block;width:100%;border-radius:18px}
+.gedung a:hover rect.hov,.gedung a:focus-visible rect.hov{stroke:#ffd166;stroke-width:5}
+.gedung a:focus-visible{outline:0}
+.menara{display:none}
+.har{display:flex;gap:7px;margin-top:12px}.har div{flex:1;text-align:center;font-size:15px}.har i{display:block;height:28px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--g);margin-bottom:4px}.har .ada i{background:var(--o);box-shadow:none}
+/* ruang */
+.gbr{border-radius:18px;overflow:hidden;background:var(--n)}.gbr svg{display:block;width:100%;max-height:300px}
+.lv{background:var(--p);border-radius:18px;padding:20px 22px}
+.lv>header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lv.sel>header h2::after{content:"Lulus";font:600 15px Teks;background:#c9f0d6;color:#0c4526;border-radius:6px;padding:3px 9px;margin-left:10px;vertical-align:3px}
+.dft{list-style:none;margin:0;padding:0}.dft li{margin:0;border-top:1px solid #d9e6e6}
+.dft a{display:flex;gap:14px;align-items:center;min-height:54px;text-decoration:none;font-weight:600}
+.dft a:hover{color:#8a4300}
+.dft span{margin-left:auto;font-weight:500;font-size:16px;color:var(--s)}
+.dft .ok{color:var(--h);font-weight:600}
+/* misi */
+.lngk{display:flex;gap:6px;margin:14px 0 18px}.lngk button{flex:1;border:0;background:transparent;padding:8px 0 0;border-top:6px solid var(--g);font-size:16px;font-weight:600;text-align:left;color:var(--s);min-height:44px;border-radius:0}
+.lngk button.on{border-color:var(--o);color:var(--n)}.lngk button.sd{border-color:var(--n);color:var(--n)}.lngk button:disabled{cursor:default}
+.isi{max-width:840px}.isi .kt+.kt{margin-top:16px}
+.rumus{font:400 23px Judul;background:var(--l);border-radius:10px;padding:12px 16px}
+pre{background:var(--n);color:#fff;border-radius:10px;padding:14px 16px;overflow-x:auto;font:16px/1.5 ui-monospace,Consolas,monospace;margin:0 0 12px}code{font:16px ui-monospace,Consolas,monospace;background:var(--l);padding:1px 6px;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin-bottom:12px}td,th{text-align:left;padding:8px 10px;border-top:1px solid #d9e6e6;vertical-align:top}
+.gs label{display:grid;grid-template-columns:150px 1fr 100px;gap:12px;align-items:center;margin-bottom:8px;font-weight:600}
+.gs input[type=range],.analog{width:100%;accent-color:var(--o);height:32px}
+.hsl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.hsl div{background:var(--l);border-radius:10px;padding:10px 16px;flex:1 1 150px}.hsl b{display:block;font:400 22px Judul}
+.gf{width:100%;display:block;margin-top:12px;background:var(--l);border-radius:10px}.gsp{stroke:var(--s);stroke-width:2;stroke-dasharray:8 6;fill:none}.gpv{stroke:#d2600a;stroke-width:4;fill:none}.gf text{font:600 15px Teks;fill:var(--s)}
+.soal{font-size:20px;line-height:1.45;margin-bottom:16px;font-weight:500}
+.op{display:flex;flex-direction:column;gap:10px}.op button{border:2px solid var(--g);background:#fff;border-radius:12px;min-height:54px;padding:10px 16px;text-align:left;font-weight:600}.op button:hover:not(:disabled){border-color:var(--n)}
+.op .bn{border-color:var(--h);background:#c9f0d6}.op .sl{border-color:var(--m);background:#fbdcd4}
+.jw{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.jw input{width:180px;min-height:52px;border:2px solid var(--g);border-radius:10px;padding:0 14px;font-size:20px;font-weight:600;background:#fff}
+.fb{border-radius:12px;padding:14px 18px;margin:16px 0 0;background:#fbdcd4}.fb.ya{background:#c9f0d6}.fb.nt{background:#fff0c9}.fb p:last-child{margin:0}.fb b:first-child{font:400 20px Judul}
+.bar{height:10px;border-radius:5px;background:#cfe0df;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--o)}
+.gul{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.ld{display:block;width:100%}.ld text{font:600 15px Teks;fill:var(--n)}.ld .kc{font-size:13px;fill:var(--s)}
+.pn{display:flex;flex-wrap:wrap;gap:12px;background:var(--n);color:#fff;border-radius:14px;padding:16px;margin-top:12px;align-items:center}
+.pn button{min-height:50px;border-radius:10px;border:0;padding:0 18px;font-weight:600;background:#d5e6ee;color:var(--n);touch-action:none;user-select:none;-webkit-user-select:none}.pn button.tk{background:var(--k)}
+.pn .lmp{display:flex;align-items:center;gap:8px;font-weight:600}.pn .lmp i{width:22px;height:22px;border-radius:50%;background:#3d6c87}.pn .lmp.ny i{background:#6ff0b0}
+.pn .lampu{margin-left:auto;display:flex;flex-wrap:wrap;gap:16px}
+.pil{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.pil label{font-weight:600;display:flex;flex-direction:column;gap:5px;flex:1 1 170px}.pil select,.frm input{min-height:50px;border:2px solid var(--g);border-radius:10px;padding:0 12px;background:#fff;font-weight:600;width:100%}
+fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:600;padding:0;margin-bottom:6px}.sg{display:flex;flex-wrap:wrap;gap:8px}.sg button{min-width:56px;min-height:48px;border-radius:10px;border:2px solid var(--g);background:#fff;font-weight:600;padding:0 14px}.sg button[aria-pressed=true]{background:var(--n);color:#fff;border-color:var(--n)}
+.dcg{width:100%;display:block;max-width:640px;margin:0 auto}.dcg text{font:600 17px Teks;fill:var(--n)}
+.ukur{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.ukur div{background:#24382c;color:#b8f5c8;border-radius:10px;padding:10px 18px;font:400 30px Judul;flex:1 1 180px}.ukur small{display:block;font:500 15px Teks;color:#dcebe0}
+.tj{display:flex;flex-direction:column;gap:10px;margin:14px 0}.tj label{display:flex;gap:14px;border:2px solid var(--g);border-radius:12px;padding:12px 16px;align-items:flex-start;cursor:pointer}.tj label:has(input:checked){border-color:var(--n);background:var(--l)}.tj input{width:22px;height:22px;margin-top:2px;accent-color:var(--n);flex:none}.tj small{display:block;font-size:16px;margin-top:4px}.tj .bn{border-color:var(--h)}.tj .sl{border-color:var(--m);background:#fbdcd4}
+.mis{display:grid;grid-template-columns:minmax(0,840px) minmax(240px,300px);gap:20px;align-items:start}.mis aside .kt{padding:18px}.mis aside h2{font-size:20px;margin-bottom:8px}.mis aside .rumus{font-size:19px;padding:10px 12px;margin-bottom:8px}.mis aside .dft a[aria-current]{color:#8a4300}
+.cr{display:flex;align-items:center;gap:10px;max-width:760px}.cr input{flex:1;min-width:0;min-height:54px;border:2px solid var(--n);border-radius:12px;padding:0 16px;font-size:19px;background:#fff}
+.hs{list-style:none;padding:0;margin:0}.hs li{margin:0;border-top:1px solid #d9e6e6}.hs li:first-child{border-top:0}.hs a{display:block;padding:12px 0;text-decoration:none}.hs a:hover b{color:#8a4300}.hs small{display:block;font-size:16px;color:var(--s)}mark{background:var(--k);color:inherit;border-radius:3px;padding:0 2px}
+.rm{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.rm a{display:block;background:var(--p);border-radius:14px;padding:14px 16px;text-decoration:none}.rm a:hover{background:#fff8ea}.rm .rumus{background:none;padding:0;margin:0 0 4px;font-size:21px}
+.nyala{position:relative;margin-bottom:16px;max-width:560px}.nyala svg+svg{position:absolute;inset:0}
+/* karier */
+.kr{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.but{list-style:none;padding:0;margin:12px 0}.but li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #d9e6e6;padding:8px 0;margin:0}
+.frm{display:flex;flex-direction:column;gap:12px;max-width:420px}.frm label{font-weight:600;display:flex;flex-direction:column;gap:5px}
+.krd{font-size:16px;color:var(--s);margin-top:28px;border-top:1px solid #cfe0df;padding-top:14px}
+.srl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1180px){.mis{grid-template-columns:minmax(0,840px)}}
+@media(max-width:1080px){.dua{grid-template-columns:minmax(0,1fr)}}
+@media(hover:hover) and (pointer:fine){.op{counter-reset:o}.op button::before{counter-increment:o;content:counter(o);display:inline-block;width:26px;margin-right:12px;text-align:center;border-radius:6px;background:var(--l);font-size:15px}}
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .app{display:block}.sisi{position:fixed;inset:auto 0 0;top:auto;width:auto;height:auto;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:#fff;color:var(--s);z-index:5;box-shadow:0 -1px 0 #cfe0df;display:block}
+ .sisi .logo,.sisi .aku,.sisi .dk{display:none!important}.sisi nav{flex-direction:row;gap:0}.sisi nav a{flex:1;min-width:0;flex-direction:column;gap:2px;font-size:12px;padding:0;min-height:54px;justify-content:center;position:relative}.sisi nav a.on{background:none;color:var(--n)}.sisi nav a:hover{background:none}.sisi nav a.on svg{color:#d2600a}.sisi nav b{position:absolute;top:0;right:12%;font-size:13px;padding:0 6px}
+ .atas{display:flex;justify-content:space-between;align-items:center;background:var(--n);color:#fff;padding:12px 16px;font-weight:600}.atas svg{width:200px;display:block}.atas div{display:flex;align-items:center;gap:6px}.atas a{display:grid;place-items:center;width:48px;height:48px;margin:-8px -8px -8px 0}.atas a svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+ main{padding:16px}h1{font-size:27px}.gedung{display:none}.menara{display:flex;flex-direction:column;gap:6px;background:var(--n);padding:6px;border-radius:12px}.menara a{display:block}.menara svg{display:block;width:100%}
+ .dua{display:flex;flex-direction:column;align-items:stretch;gap:16px}.dua>div{width:100%}.dua .tum{display:contents}.dua .misi1{order:-1}.dcg text{font-size:23px}.kt,.lv{padding:18px}
+ .gs label{grid-template-columns:1fr auto;grid-auto-flow:dense}.gs input[type=range]{grid-column:1/-1}
+ .lngk button{font-size:0;min-height:20px;padding:0}.lngk button.on{font-size:16px;flex:2.4;padding-top:6px}
+ .pn .lampu{margin-left:0;width:100%}.soal{font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){.nyala svg+svg{animation:nyala 1.6s .3s both}@keyframes nyala{0%,12%,22%,40%{opacity:0}8%,16%{opacity:.7}30%{opacity:.85}46%,100%{opacity:1}}.pn .lmp i{transition:background .1s}.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="atas" id="atas"></div>
+<div class="app"><aside class="sisi" id="sisi"></aside><main id="isi" tabindex="-1"></main></div>
+<div id="kabar" class="srl" role="status"></div>
+<script>
+/* ---------- alat bantu materi ---------- */
+const MATERI = {};
+const A = (a, b, s = 1) => a + s * Math.floor(Math.random() * (Math.floor((b - a) / s) + 1)), pilih = l => l[Math.floor(Math.random() * l.length)];
+const F = (x, d = 3) => { if (!Number.isFinite(x)) return '–'; const a = Math.abs(x); return x.toLocaleString('id-ID', { maximumFractionDigits: a >= 1e4 && d < 5 ? 0 : a == 0 ? 0 : Math.max(0, Math.min(8, d - 1 - Math.floor(Math.log10(a)))) }).replace('-', '−'); };
+const N = (t, j, u, b, tol = .02) => ({ k: 'n', t, j, u, b, tol }), P = (t, o, b) => ({ k: 'p', t, o, b });
+const aliran = v => { const n = 9; return `<svg viewBox="0 0 600 70" class="gf" aria-hidden="true"><path d="M0 35H600" stroke="#a9c6cf" stroke-width="26"/>${Array.from({ length: n }, (_, i) => `<circle cx="${i * 66}" cy="35" r="9" fill="#d2600a">${v > .005 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? `<animate attributeName="cx" from="${i * 66}" to="${i * 66 + 66}" dur="${Math.max(.15, Math.min(12, 1 / v)).toFixed(2)}s" repeatCount="indefinite"/>` : ''}</circle>`).join('')}</svg>`; };
+const gelombang = (a, f) => `<svg viewBox="0 0 600 160" class="gf" aria-hidden="true"><path d="M0 80H600" class="gsp"/><path d="M${Array.from({ length: 201 }, (_, i) => `${i * 3} ${(80 - 70 * a * Math.sin(2 * Math.PI * f * i / 200 * .06)).toFixed(1)}`).join('L')}" class="gpv"/><text x="8" y="152">60 ms</text></svg>`;
+const bitLampu = x => `<svg viewBox="0 0 600 96" class="gf" aria-hidden="true">${[7, 6, 5, 4, 3, 2, 1, 0].map((b, i) => `<circle cx="${40 + i * 74}" cy="36" r="24" fill="${x >> b & 1 ? '#f58a2c' : '#a9c6cf'}"/><text x="${40 + i * 74}" y="84" text-anchor="middle">${2 ** b}</text>`).join('')}</svg>`;
+</script>
+<script src="gambar.js"></script>
+<script src="materi/ruang.js"></script>
+<script src="materi/gardu.js"></script>
+<script src="materi/panel.js"></script>
+<script src="materi/plc.js"></script>
+<script src="materi/bengkel.js"></script>
+<script src="materi/tangki.js"></script>
+<script src="materi/gambar-teknik.js"></script>
+<script src="materi/kontrol.js"></script>
+<script src="materi/safety.js"></script>
+<script src="materi/pustaka.js"></script>
+<script>
+/* ---------- akun dan penyimpanan: di perangkat dulu, lalu disamakan ke Supabase (akun sama dengan TOEIC Hunter dan Menuju Sempro) ---------- */
+const HUB = (() => {
+  const U = 'https://dkkfesgesqeduquklads.supabase.co', K = 'sb_publishable_4VvfLvrkeX-IDt1x6HQPvA__nqMtuE-', APP = 'xaelectro', SK = 'lw-auth-v1', DK = 'xaelectro-v1:';
+  const memori = {}, baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return memori[k] ?? d; } }, simpan = (k, v) => { memori[k] = v; try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+  let ses = baca(SK, null), st = '', sibuk = null, lagi = false, tq = 0; const lihat = new Set();
+  const kunci = () => DK + (ses?.user?.id || 'tamu'), objek = x => x && typeof x == 'object' && !Array.isArray(x);
+  const rapi = d => Object.fromEntries(Object.entries(objek(d) ? d : {}).filter(([p, x]) => /^[a-z]+\/[\w-]{1,60}$/.test(p) && objek(x) && Number.isFinite(x.m) && (x.v === null || objek(x.v))));
+  let dok = rapi(baca(kunci(), {}));
+  const kabar = isi => lihat.forEach(f => f(isi));
+  const gabung = (a, b) => { const h = { ...a }; for (const [p, x] of Object.entries(b)) if (!h[p] || x.m > h[p].m) h[p] = x; return h; };
+  const beda = (a, b) => { const k = Object.keys(a); return k.length != Object.keys(b).length || k.some(p => a[p].m !== b[p]?.m); };
+  class Galat extends Error { constructor(m, s) { super(m); this.status = s; } }
+  async function api(p, o = {}) { const h = { apikey: K, 'Content-Type': 'application/json', ...o.headers }; if (o.auth) h.Authorization = 'Bearer ' + ses?.access_token; const r = await fetch(U + p, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined }), t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { } if (!r.ok) throw new Galat(j?.msg || j?.error_description || j?.message || j?.error || 'HTTP ' + r.status, r.status); return j; }
+  const arti = x => { const m = String(x?.message || x); return /invalid login/i.test(m) ? 'Email atau password salah.' : /not confirmed/i.test(m) ? 'Email belum dikonfirmasi. Cek kotak masukmu.' : /already.*registered/i.test(m) ? 'Email ini sudah terdaftar. Pilih Masuk.' : /at least \d+ char|weak/i.test(m) ? 'Password terlalu lemah. Pakai minimal 6 karakter.' : /rate limit|too many/i.test(m) ? 'Terlalu banyak percobaan. Tunggu beberapa menit.' : /valid email|invalid format|is invalid/i.test(m) ? 'Format email belum benar.' : /fetch|network|load failed/i.test(m) ? 'Server tidak terjangkau. Cek koneksi internetmu.' : m; };
+  const pasangSes = j => { ses = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Date.now() / 1e3 + (j.expires_in || 3600), user: { id: j.user.id, email: j.user.email } }; simpan(SK, ses); };
+  const keluarLokal = () => { ses = null; simpan(SK, null); dok = rapi(baca(kunci(), {})); };
+  async function segar() { const l = baca(SK, null); if (l?.user?.id && l.user.id == ses?.user?.id) ses = l; if (!ses) return false; if (ses.expires_at - 60 > Date.now() / 1e3) return true; try { pasangSes(await api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: ses.refresh_token } })); return true; } catch (x) { if ([400, 401, 403].includes(x.status)) { keluarLokal(); st = 'habis'; kabar(true); return false; } throw x; } }
+  const rest = async (p, o = {}) => { if (!await segar()) throw new Galat('Masuk dulu.', 401); return api(p, { ...o, auth: true }); };
+  function sinkron() {
+    if (!ses) return Promise.resolve(); if (sibuk) { lagi = true; return sibuk; } clearTimeout(tq); st = 'jalan'; kabar(); const uid = ses.user.id; let baru = false;
+    sibuk = (async () => { try {
+      const r = await rest('/rest/v1/progress?select=state&user_id=eq.' + uid + '&app=eq.' + APP); if (ses?.user.id != uid) return;
+      const jauh = rapi(r?.[0]?.state?.dok), g = gabung(dok, jauh); baru = beda(g, dok); dok = g; simpan(kunci(), dok);
+      if (beda(g, jauh) || !r?.length) await rest('/rest/v1/progress?on_conflict=user_id,app', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: [{ user_id: uid, app: APP, state: { v: 1, dok: g }, updated_at: new Date().toISOString() }] }); st = 'aman';
+    } catch { if (st != 'habis') st = 'gagal'; } })().finally(() => { sibuk = null; kabar(baru); if (lagi) { lagi = false; sinkron(); } else if (st == 'gagal') { clearTimeout(tq); tq = setTimeout(sinkron, 30000); } }); return sibuk;
+  }
+  const gantiAkun = () => { const tamu = rapi(baca(DK + 'tamu', {})); dok = gabung(rapi(baca(kunci(), {})), tamu); if (simpan(kunci(), dok)) simpan(DK + 'tamu', null); kabar(true); return sinkron(); };
+  addEventListener('online', () => sinkron()); document.addEventListener('visibilitychange', () => { if (ses) sinkron(); });
+  addEventListener('storage', x => { if (x.key == SK) { ses = baca(SK, null); dok = rapi(baca(kunci(), {})); kabar(true); sinkron(); } else if (x.key == kunci()) { dok = gabung(dok, rapi(baca(kunci(), {}))); kabar(true); } });
+  setTimeout(sinkron, 0);
+  return {
+    ambil: p => dok[p]?.v ?? null, semua: c => Object.entries(dok).filter(([p, x]) => x.v && p.startsWith(c + '/')).map(([p, x]) => [p.slice(c.length + 1), x.v]),
+    tulis: (p, v) => { dok[p] = { v, m: Math.max(Date.now(), (dok[p]?.m || 0) + 1) }; simpan(kunci(), dok); if (ses) { st = 'tunggu'; clearTimeout(tq); tq = setTimeout(sinkron, 1500); } },
+    status: () => ({ masuk: !!ses, email: ses?.user?.email || '', st }), lihat: f => lihat.add(f), arti, sinkron,
+    masuk: async (e, p) => { pasangSes(await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: e, password: p } })); await gantiAkun(); },
+    daftar: async (e, p) => { const j = await api('/auth/v1/signup', { method: 'POST', body: { email: e, password: p } }); if (!j?.access_token) return false; pasangSes(j); await gantiAkun(); return true; },
+    keluar: async () => { await sinkron(); try { await api('/auth/v1/logout?scope=local', { method: 'POST', auth: true }); } catch { } keluarLokal(); st = ''; kabar(true); }
+  };
+})();
+
+/* ---------- progres ---------- */
+const $ = i => document.getElementById(i), isi = $('isi'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const MISI = Object.fromEntries(Object.entries(MATERI).flatMap(([r, l]) => l.map(m => [m.id, { ...m, r }])));
+const tglTeks = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, hariIni = () => tglTeks(new Date());
+const tambahHari = (t, n) => { const d = new Date(t + 'T12:00'); d.setDate(d.getDate() + n); return tglTeks(d); };
+const selesai = id => HUB.ambil('misi/' + id), lulus = (r, l) => HUB.ambil(`level/${r}-${l}`), jmlLulus = r => [0, 1, 2, 3].filter(l => lulus(r, l)).length;
+const mulai = r => (MATERI[r] || []).some(m => selesai(m.id)) || jmlLulus(r) > 0;
+const JEDA = [1, 3, 7, 14, 30];
+const jatuh = () => HUB.semua('ulang').filter(([k, v]) => { const [m, i] = k.split('-'); return v.d <= hariIni() && MISI[m]?.q[i]; }).map(([k]) => k);
+const catat = () => { const p = 'hari/' + hariIni(); HUB.tulis(p, { n: (HUB.ambil(p)?.n || 0) + 1 }); };
+const jadwal = (k, benar) => { const v = HUB.ambil('ulang/' + k), b = benar ? Math.min(4, (v?.b ?? -1) + 1) : 0; HUB.tulis('ulang/' + k, { b, d: tambahHari(hariIni(), JEDA[b]) }); };
+const beruntun = () => { let t = hariIni(), n = 0; if (!HUB.ambil('hari/' + t)) t = tambahHari(t, -1); while (HUB.ambil('hari/' + t)) { n++; t = tambahHari(t, -1); } return n; };
+const JABATAN = [[0, 'Magang'], [1, 'Teknisi Junior'], [4, 'Teknisi'], [10, 'Teknisi Senior'], [18, 'Engineer'], [28, 'Lead Engineer']];
+const totalLulus = () => RUANG.reduce((n, r) => n + jmlLulus(r.id), 0), jabatan = () => JABATAN.findLast(j => totalLulus() >= j[0])[1];
+const URUT = ['gardu', 'panel', 'bengkel', 'gambar', 'plc', 'tangki', 'kontrol', 'safety'];
+/* target: lowongan yang dituju menentukan urutan belajar, tanggal menentukan jatah per minggu */
+const target = () => ({ k: '', d: '2027-09-01', ...HUB.ambil('profil/target') }), tujuan = () => KARIER.find(k => k.n == target().k);
+const rute = () => { const t = tujuan(), mk = t && Object.fromEntries(t.b), semua = [0, 1, 2, 3].flatMap(l => URUT.map(r => [r, l])), inti = t ? semua.filter(([r, l]) => l <= Math.max(mk[r] ?? -1, r == 'gardu' ? 0 : -1)) : semua; /* dasar listrik selalu ikut */ return { inti, urut: t ? [...inti, ...semua.filter(x => !inti.includes(x))] : semua }; };
+const berikut = () => { for (const [r, l] of rute().urut) if (!lulus(r, l)) { const m = MATERI[r].find(m => m.lv == l && !selesai(m.id)); return m ? { h: '#misi-' + m.id, a: r, m: m.m, n: m.n, l, s: HUB.ambil('langkah/' + m.id)?.l || 0 } : { h: `#ujian-${r}-${l}`, a: r, m: `Ujian ${LEVEL[l]} menunggumu`, n: 'Ujian ' + LEVEL[l], l }; } return null; };
+const senin = () => { const t = hariIni(); return tambahHari(t, -((new Date(t + 'T12:00').getDay() + 6) % 7)); }, tglPanjang = d => new Date(d + 'T12:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const jatah = () => { const { inti } = rute(), id = inti.flatMap(([r, l]) => MATERI[r].filter(m => m.lv == l).map(m => [m.id, r, l])), sisa = id.filter(([i, r, l]) => !lulus(r, l) && !selesai(i)).length, sn = senin(), ini = id.filter(([i]) => selesai(i)?.t >= sn).length, mg = (new Date(target().d + 'T12:00') - new Date(sn + 'T12:00')) / 6048e5; return { total: id.length, sisa, ini, lewat: target().d < hariIni(), perlu: Math.ceil((sisa + ini) / Math.max(1, mg)) }; };
+const ruang = id => RUANG.find(r => r.id == id), kabari = t => { $('kabar').textContent = ''; setTimeout(() => $('kabar').textContent = t, 30); };
+
+/* ---------- gambar pabrik ---------- */
+const redup = s => s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/g, (_, a, h) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), l = (.3 * c[0] + .59 * c[1] + .11 * c[2]) / 255, x = [16, 47, 69], y = [61, 108, 135]; return `${a}="rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * l))})"`; });
+const isiRuang = i => { const r = RUANG[i].id, g = GAMBAR.RUANG[i]; return mulai(r) ? g[0] + g[1] + GAMBAR.ORANG[i] : redup(g[0]); };
+const papan = (i, x, y, w, h) => { const r = RUANG[i], n = jmlLulus(r.id), j = mulai(r.id), telat = jatuh().some(k => MISI[k.split('-')[0]].r == r.id), bg = n ? '#fff3dc' : j ? '#f58a2c' : '#17384f', fg = n || j ? '#0e2a3f' : '#cfe3ee';
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/><text x="${x + 12}" y="${y + h / 2 + 6}" font-family="Judul" font-size="17" fill="${fg}">${r.n}</text>${telat ? `<path d="M${x + w - 116} ${y + 22}l9 -16l9 16Z" fill="#b93419"/>` : ''}${[0, 1, 2, 3].map(k => `<rect x="${x + w - 88 + k * 20}" y="${y + h / 2 - 7}" width="14" height="14" rx="3" fill="${lulus(r.id, k) ? '#d2600a' : 'none'}" stroke="${fg}" stroke-width="2"/>`).join('')}`; };
+const labelRuang = i => `${RUANG[i].n}, ${jmlLulus(RUANG[i].id)} dari 4 level lulus`;
+function gedung() {
+  let s = GAMBAR.LANGIT, atas = 0;
+  for (let f = 0; f < 4; f++) { const y = 872 - f * 181, n = mulai(RUANG[f * 2].id) || mulai(RUANG[f * 2 + 1].id); if (n) atas = f + 1; s += `<rect x="74" y="${y - 175}" width="42" height="175" fill="${n ? '#f7b974' : '#17384f'}"/><path d="M84 ${y}V${y - 175}M106 ${y}V${y - 175}${Array.from({ length: 10 }, (_, k) => `M84 ${y - 12 - k * 17}H106`).join('')}" stroke="${n ? '#8a5a2c' : '#3d6c87'}" stroke-width="4" fill="none"/>`; }
+  RUANG.forEach((r, i) => { const x = 124 + i % 2 * 356, y = 697 - (i >> 1) * 181; s += `<a href="#ruang-${r.id}" aria-label="${labelRuang(i)}"><svg x="${x}" y="${y}" width="350" height="148" viewBox="0 0 350 156" preserveAspectRatio="none">${isiRuang(i)}</svg>${papan(i, x, y + 148, 350, 27)}<rect class="hov" x="${x}" y="${y}" width="350" height="175" fill="transparent"/></a>`; });
+  s += `<path d="M834 878V170" stroke="#3d6c87" stroke-width="7"/>` + (atas ? `<path d="M834 878V${872 - (atas - 1) * 181 - 90}" stroke="#f58a2c" stroke-width="7"/>` : '') + GAMBAR.POHON;
+  return `<svg class="gedung" viewBox="0 24 900 916" role="group" aria-label="Pabrik dengan delapan ruang">${s}</svg><div class="menara">${[7, 6, 5, 4, 3, 2, 1, 0].map(i => `<a href="#ruang-${RUANG[i].id}" aria-label="${labelRuang(i)}"><svg viewBox="0 0 350 184" aria-hidden="true">${isiRuang(i)}${papan(i, 0, 156, 350, 28)}</svg></a>`).join('')}</div>`;
+}
+
+/* ---------- mesin soal ---------- */
+const angka = s => { s = s.trim().replace('−', '-').replace(/\s/g, ''); if (!/^-?[\d.,]+$/.test(s) || !/\d/.test(s)) return []; if (s.includes(',')) return [Number(s.replace(/\./g, '').replace(',', '.'))].filter(Number.isFinite); const h = [Number(s)]; if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) h.push(Number(s.replace(/\./g, ''))); return h.filter(Number.isFinite); };
+const cocok = (q, s) => angka(s).some(x => Math.abs(x - q.j) <= Math.max(Math.abs(q.j) * q.tol, 1e-9));
+const acak = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const jawabTeks = q => q.k == 'n' ? `${F(q.j, 4)} ${q.u}`.trim() : q.o[0];
+/* kunci: daftar "misi-nomor". ujian = tanpa pembahasan sampai akhir. */
+function kuis(el, kunci, o) {
+  const antre = kunci.map(k => ({ k })), total = kunci.length; let i = 0, benar = 0; const salah = [];
+  const lanjut = () => {
+    if (i >= antre.length) return o.selesai(benar, total, salah);
+    const { k, ulang } = antre[i], [m, n] = k.split('-'), q = MISI[m].q[n]();
+    document.onkeydown = null; el.innerHTML = `<div class="kt"><div class="bar"><i style="width:${i / antre.length * 100}%"></i></div><p class="sm">Soal ${i + 1} dari ${antre.length}${o.asal ? ', ' + MISI[m].n : ''}${ulang ? ', coba lagi dengan angka baru' : ''}</p><div class="soal">${q.t}</div><div id="jwb"></div><div id="fb" aria-live="polite"></div></div>`;
+    const w = el.querySelector('#jwb'), fb = el.querySelector('#fb');
+    const nilai = (ok, isian) => {
+      catat(); if (ok && !ulang) benar++; if (!ok) salah.push({ q, isian, k });
+      if (o.jadwal && !ulang) jadwal(k, ok);
+      if (o.ujian) { i++; return lanjut(); }
+      if (!ok && antre.filter(a => a.k == k).length < 3) antre.push({ k, ulang: true });
+      fb.innerHTML = `<div class="fb ${ok ? 'ya' : ''}"><p><b>${ok ? 'Benar' : 'Belum tepat'}</b></p><p>${ok ? '' : `Jawabannya <b>${jawabTeks(q)}</b>. `}${q.b}</p></div><div class="brs" style="margin-top:14px"><button class="tb">Lanjut</button></div>`;
+      const b = fb.querySelector('button'); b.onclick = () => { i++; lanjut(); }; b.focus();
+    };
+    if (q.k == 'n') { w.innerHTML = `<form class="jw"><label class="srl" for="ja">Jawabanmu</label><input id="ja" inputmode="decimal" autocomplete="off"><b>${q.u}</b><button class="tb">Jawab</button></form><p class="sm" style="margin:10px 0 0">Boleh pakai kalkulator. Pakai koma untuk desimal${q.tol >= .02 ? ', selisih 2% masih benar' : ''}.</p>`;
+      const f = w.querySelector('form'), a = w.querySelector('input'); a.focus({ preventScroll: true }); f.onsubmit = e => { e.preventDefault(); if (!angka(a.value).length) { fb.innerHTML = '<div class="fb nt"><p>Isi dengan angka, misalnya 12,5.</p></div>'; return; } a.disabled = true; f.querySelector('button').disabled = true; nilai(cocok(q, a.value), a.value + ' ' + q.u); }; }
+    else { const op = q.o.length == 2 && /^(0|1|Aktif|TRUE)/.test(q.o[0]) ? [...q.o].sort() : acak([...new Set(q.o)]); w.innerHTML = `<div class="op">${op.map(x => `<button>${x}</button>`).join('')}</div>`; [...w.querySelectorAll('button')].forEach((b, n) => b.onclick = () => { [...w.querySelectorAll('button')].forEach((c, z) => { c.disabled = true; if (!o.ujian && op[z] == q.o[0]) c.classList.add('bn'); }); if (!o.ujian && op[n] != q.o[0]) b.classList.add('sl'); nilai(op[n] == q.o[0], op[n]); }); document.onkeydown = e => { const b = !e.ctrlKey && !e.metaKey && !e.altKey && /^[1-9]$/.test(e.key) && w.querySelectorAll('button')[e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }; }
+  };
+  lanjut();
+}
+
+/* ---------- mesin ladder ---------- */
+const buatMesin = spec => {
+  const v = {}, T = {}, C = {}, tekan = {}; (spec.in || []).forEach(([n, j, o = {}]) => { tekan[n] = j == 'analog' ? o.awal ?? 0 : 0; if (o.putus) tekan[o.putus] = 0; });
+  const pil = (spec.slot || []).map(s => s.a), nyata = x => x?.s !== undefined ? spec.slot[x.s].o[pil[x.s]] : x;
+  const nil = n => n in C ? C[n].q : n in T ? T[n].q : v[n] || 0;
+  const kontak = c => { c = nyata(c); return c[0] == 'cmp' ? ({ '<': (a, b) => a < b, '>': (a, b) => a > b, '>=': (a, b) => a >= b, '<=': (a, b) => a <= b })[c[2]](v[c[1]] || 0, c[3]) : c[0] == 'no' ? !!nil(c[1]) : !nil(c[1]); };
+  const jalur = l => l.every(x => x.p ? x.p.some(jalur) : kontak(x));
+  const jalan = dt => {
+    (spec.in || []).forEach(([n, j, o = {}]) => { v[n] = j == 'analog' ? tekan[n] : +((o.nc ? !tekan[n] : !!tekan[n]) && !(o.putus && tekan[o.putus])); });
+    spec.prog.forEach(b => { const on = jalur(b.i), o = nyata(b.o), n = o[1];
+      if (o[0] == 'c') v[n] = +on; else if (o[0] == 'set') { if (on) v[n] = 1; } else if (o[0] == 'rst') { if (on) v[n] = 0; }
+      else if (o[0] == 'ton') { const t = T[n] ??= { et: 0, q: 0 }; if (on) t.et = Math.min(o[2], t.et + dt); else t.et = 0; t.q = +(on && t.et >= o[2]); t.pt = o[2]; }
+      else if (o[0] == 'tof') { const t = T[n] ??= { et: o[2], q: 0 }; if (on) t.et = 0; else t.et = Math.min(o[2], t.et + dt); t.q = +(on || t.et < o[2]); t.pt = o[2]; }
+      else if (o[0] == 'ctu') { const c = C[n] ??= { cv: 0, q: 0, l: 0 }; if (nil(o[3])) c.cv = 0; else if (on && !c.l) c.cv++; c.l = +on; c.q = +(c.cv >= o[2]); c.pv = o[2]; } });
+  };
+  jalan(0); return { v, T, C, tekan, pil, nil, kontak, jalan, nyata };
+};
+const namaKontak = c => c[0] == 'cmp' ? `${c[1]} ${c[2]} ${c[3]}` : c[0] == 'ton' ? `TON ${c[2] / 1000} s` : c[0] == 'tof' ? `TOF ${c[2] / 1000} s` : c[0] == 'ctu' ? `CTU isi ${c[2]}, reset dari ${c[3]}` : c[0] == 'c' ? 'Coil biasa' : `${c[1]}, kontak ${c[0].toUpperCase()}`;
+function gambarLadder(spec, M) {
+  const W = 118, H = 78, L = 30, uk = x => x.p ? { w: Math.max(...x.p.map(l => ukS(l).w)), h: x.p.reduce((n, l) => n + ukS(l).h, 0) } : { w: 1, h: 1 }, ukS = l => ({ w: l.reduce((n, x) => n + uk(x).w, 0), h: Math.max(1, ...l.map(x => uk(x).h)) });
+  const mw = Math.max(...spec.prog.map(b => ukS(b.i).w)), kanan = L + mw * W + 170, on = '#d2600a', of = '#0e2a3f', g = [], garis = (d, a) => g.push(`<path d="${d}" stroke="${a ? on : of}" stroke-width="${a ? 4 : 2.5}" fill="none"/>`);
+  const satu = (x, px, y, masuk) => {
+    if (x.p) { const u = uk(x), x2 = px + u.w * W; let yy = y, out = false; const ys = []; x.p.forEach(l => { const uu = ukS(l), r = seri(l, px, yy, masuk); garis(`M${px + uu.w * W} ${yy}H${x2}`, r); ys.push([yy, r]); out ||= r; yy += uu.h * H; }); const yb = ys.at(-1)[0]; garis(`M${px} ${y}V${yb}`, masuk); garis(`M${x2} ${y}V${yb}`, out); return out; }
+    const c = M.nyata(x), t = M.kontak(x), k = masuk && t, m = px + W / 2;
+    if (x.s !== undefined) g.push(`<rect x="${px + 12}" y="${y - 38}" width="${W - 24}" height="60" rx="8" fill="#fff0c9" stroke="#c98a00" stroke-width="2"/><text x="${px + 18}" y="${y + 18}" class="kc">${'ABCDEF'[x.s]}</text>`);
+    garis(`M${px} ${y}H${m - 9}`, masuk); garis(`M${m + 9} ${y}H${px + W}`, k);
+    if (c[0] == 'cmp') g.push(`<rect x="${m - 44}" y="${y - 15}" width="88" height="30" rx="5" fill="#fff" stroke="${t ? on : of}" stroke-width="2.5"/><text x="${m}" y="${y + 5}" text-anchor="middle">${esc(namaKontak(c))}</text>`);
+    else { garis(`M${m - 9} ${y - 14}V${y + 14}M${m + 9} ${y - 14}V${y + 14}`, t); if (c[0] == 'nc') garis(`M${m - 14} ${y + 14}L${m + 14} ${y - 14}`, t); g.push(`<text x="${m}" y="${y - 21}" text-anchor="middle">${esc(c[1])}</text>`); }
+    return k;
+  };
+  const seri = (l, px, y, a) => { for (const x of l) { a = satu(x, px, y, a); px += uk(x).w * W; } return a; };
+  let y = 48; const y0 = 14;
+  spec.prog.forEach(b => {
+    const u = ukS(b.i), a = seri(b.i, L, y, true), xk = L + mw * W, o = M.nyata(b.o), m = xk + 85; garis(`M${L + u.w * W} ${y}H${m - 46}`, a);
+    if (b.o.s !== undefined) g.push(`<rect x="${m - 62}" y="${y - 40}" width="124" height="66" rx="8" fill="#fff0c9" stroke="#c98a00" stroke-width="2"/>`);
+    if (['c', 'set', 'rst'].includes(o[0])) { const n = M.v[o[1]]; garis(`M${m - 46} ${y}H${m - 18}`, a); garis(`M${m + 18} ${y}H${kanan}`, a); g.push(`<circle cx="${m}" cy="${y}" r="18" fill="${n ? '#ffd166' : '#fff'}" stroke="${n ? on : of}" stroke-width="2.5"/><text x="${m}" y="${y - 24}" text-anchor="middle">${esc(o[1])}</text>${o[0] == 'c' ? '' : `<text x="${m}" y="${y + 6}" text-anchor="middle">${o[0] == 'set' ? 'S' : 'R'}</text>`}`); }
+    else { const t = M.T[o[1]] || M.C[o[1]] || {}, q = t.q; garis(`M${m + 46} ${y}H${kanan}`, a); g.push(`<rect x="${m - 46}" y="${y - 26}" width="92" height="46" rx="6" fill="${q ? '#ffd166' : '#fff'}" stroke="${q ? on : of}" stroke-width="2.5"/><text x="${m}" y="${y - 7}" text-anchor="middle">${esc(o[1])} ${o[0].toUpperCase()}</text><text x="${m}" y="${y + 13}" text-anchor="middle" class="kc">${o[0] == 'ctu' ? `${t.cv ?? 0} / ${o[2]}` : `${F(Math.floor((t.et ?? 0) / 100) / 10)} / ${o[2] / 1000} s`}</text>`); }
+    y += u.h * H + 8;
+  });
+  const hT = y - 40; return `<svg class="ld" viewBox="0 0 ${kanan + 14} ${hT}" style="max-width:${kanan + 14}px;min-width:${Math.round(kanan * .74)}px" role="img" aria-label="Diagram ladder"><path d="M${L} ${y0}V${hT - 8}M${kanan} ${y0}V${hT - 8}" stroke="#0e2a3f" stroke-width="5"/>${g.join('')}</svg>`;
+}
+let hentikan = () => { };
+function ladder(el, spec, tuntas) {
+  let M = buatMesin(spec), tanda = '', akhir = performance.now();
+  el.innerHTML = `<div class="gul" data-d></div>${spec.slot ? `<div class="pil">${spec.slot.map((s, i) => `<label>Kotak ${'ABCDEF'[i]}<select data-s="${i}">${s.o.map((c, j) => `<option value="${j}"${j == s.a ? ' selected' : ''}>${esc(namaKontak(c))}</option>`).join('')}</select></label>`).join('')}</div>` : ''}<div class="pn">${(spec.in || []).map(([n, j, o = {}]) => (j == 'analog' ? `<label style="flex:1 1 220px;font-weight:600">${n} <span data-a="${n}">${o.awal}</span><input class="analog" type="range" min="${o.min}" max="${o.max}" value="${o.awal}" data-r="${n}"></label>` : `<button type="button" data-${j == 'tombol' ? 't' : 'k'}="${n}">${n}</button>`) + (o.putus ? `<button type="button" data-k="${o.putus}">${o.putus}</button>` : '')).join('')}<div class="lampu">${spec.out.map(([a, n]) => `<span class="lmp" data-l="${a}"><i></i>${n}</span>`).join('')}</div></div>${spec.uji ? '<div class="brs" style="margin-top:14px"><button class="tb o" data-uji>Uji rangkaian</button><span class="sm">Coba dulu tombolnya, lalu uji.</span></div><div data-h aria-live="polite"></div>' : ''}`;
+  const d = el.querySelector('[data-d]'), lukis = () => { const t = JSON.stringify([M.v, M.C, Object.values(M.T).map(x => [Math.floor(x.et / 100), x.q]), M.pil]); if (t == tanda) return; tanda = t; d.innerHTML = gambarLadder(spec, M); el.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('ny', !!M.nil(x.dataset.l))); };
+  const set = (n, x, b) => { M.tekan[n] = x; b?.classList.toggle('tk', !!x); b?.hasAttribute('data-k') && b.setAttribute('aria-pressed', !!x); };
+  el.querySelectorAll('[data-t]').forEach(b => { const n = b.dataset.t, on = () => { set(n, 1, b); M.jalan(0); lukis(); }, off = () => { if (M.tekan[n]) { M.jalan(0); set(n, 0, b); } }; b.onpointerdown = e => { b.setPointerCapture?.(e.pointerId); on(); }; b.onpointerup = b.onpointercancel = b.onblur = off; b.onkeydown = e => { if (e.key == ' ' || e.key == 'Enter') { e.preventDefault(); if (!e.repeat) on(); } }; b.onkeyup = off; b.oncontextmenu = e => e.preventDefault(); });
+  el.querySelectorAll('[data-k]').forEach(b => { b.setAttribute('aria-pressed', false); b.onclick = () => set(b.dataset.k, M.tekan[b.dataset.k] ? 0 : 1, b); });
+  el.querySelectorAll('[data-r]').forEach(b => b.oninput = () => { M.tekan[b.dataset.r] = +b.value; el.querySelector(`[data-a="${b.dataset.r}"]`).textContent = b.value; });
+  el.querySelectorAll('[data-s]').forEach(b => b.onchange = () => { const p = M.pil; p[b.dataset.s] = +b.value; const t = M.tekan; M = buatMesin(spec); M.pil.splice(0, 9, ...p); Object.assign(M.tekan, t); M.jalan(0); lukis(); el.querySelector('[data-h]').innerHTML = ''; });
+  const iv = setInterval(() => { const n = performance.now(), dt = Math.min(200, n - akhir); akhir = n; for (let k = 0; k < Math.round(dt / 10); k++) M.jalan(10); lukis(); }, 50); lukis();
+  const u = el.querySelector('[data-uji]'); if (u) u.onclick = () => { const h = ujiLadder(spec, M.pil), w = el.querySelector('[data-h]'); w.innerHTML = `<div class="fb ${h.ok ? 'ya' : ''}"><p><b>${h.ok ? 'Lulus uji' : 'Gagal di langkah ' + h.n}</b></p><p>${h.p}</p></div>`; if (h.ok) tuntas(spec.slot.map((s, i) => `Kotak ${'ABCDEF'[i]}: ${namaKontak(s.o[M.pil[i]])}`).join('; ')); };
+  return () => clearInterval(iv);
+}
+function ujiLadder(spec, pil) {
+  const M = buatMesin(spec); M.pil.splice(0, 9, ...pil); Object.assign(M.v, Object.fromEntries(Object.keys(M.v).map(k => [k, 0]))); for (const k in M.T) delete M.T[k]; for (const k in M.C) delete M.C[k]; M.jalan(0);
+  const nama = Object.fromEntries(spec.out), ingat = {}; let n = 0;
+  for (const l of spec.uji) { if (l.n) n++; Object.assign(M.tekan, l.s || {}); for (let t = 0; t < l.t; t += 10) { M.jalan(10); if (spec.larang?.every(x => M.nil(x))) return { ok: false, n: n || 1, p: `${spec.larang.map(x => nama[x] || x).join(' dan ')} aktif bersamaan. Itu hubung singkat atau tabrakan proses.` }; }
+    if (l.beda) ingat[l.beda] = M.nil(l.beda); if (l.ubah) { if (M.nil(l.ubah) == ingat[l.ubah]) return { ok: false, n, p: `${l.n} Ternyata tetap ${M.nil(l.ubah) ? 'menyala' : 'mati'}.` }; ingat[l.ubah] = M.nil(l.ubah); }
+    for (const [k, x] of Object.entries(l.e || {})) if (M.nil(k) != x) return { ok: false, n, p: `${l.n} Ternyata ${nama[k] || k} ${M.nil(k) ? 'menyala' : 'mati'}.` }; }
+  return { ok: true, p: `Semua ${n} langkah uji sesuai.` };
+}
+
+/* ---------- mesin rangkaian DC ---------- */
+const hitungDC = (s, rusak) => { const R = Object.fromEntries(s.r.map(([n, r]) => [n, rusak?.[0] == n ? (rusak[1] == 'putus' ? 1e9 : .001) : r])), [a, b, c] = s.r.map(x => R[x[0]]); if (s.l == 'seri') { const i = s.v / (a + b + c); return { i, V: { A: s.v, B: s.v - i * a, C: i * c, D: 0 } }; } const p = b * c / (b + c), i = s.v / (a + p); return { i, V: { A: s.v, B: i * p, C: 0 } }; };
+function dc(el, s, tuntas) {
+  const gg = s.r.flatMap(([n]) => [[n, 'putus'], [n, 'short']]), rusak = pilih(gg), H = hitungDC(s, rusak), tt = Object.keys(H.V), st = { m: 'A', h: tt.at(-1), n: '', j: '' };
+  const res = (n, r, x, y, v) => v ? `<rect x="${x - 15}" y="${y - 40}" width="30" height="80" rx="4" fill="#fff" stroke="#0e2a3f" stroke-width="4"/><text x="${x + 26}" y="${y}">${n}</text><text x="${x + 26}" y="${y + 22}">${r} Ω</text>` : `<rect x="${x - 40}" y="${y - 15}" width="80" height="30" rx="4" fill="#fff" stroke="#0e2a3f" stroke-width="4"/><text x="${x}" y="${y - 26}" text-anchor="middle">${n}, ${r} Ω</text>`;
+  const pos = s.l == 'seri' ? { A: [110, 70], B: [285, 70], C: [460, 70], D: [560, 290] } : { A: [110, 70], B: [340, 70], C: [340, 290] };
+  const kawat = s.l == 'seri' ? 'M60 145V70H560V290H60V215' : 'M60 145V70H480V290H60V215M340 70V290';
+  const komp = s.l == 'seri' ? res(...s.r[0], 200, 70) + res(...s.r[1], 372, 70) + res(...s.r[2], 560, 180, 1) : res(...s.r[0], 225, 70) + res(...s.r[1], 340, 180, 1) + res(...s.r[2], 480, 180, 1);
+  const lukis = () => {
+    const u = H.V[st.m] - H.V[st.h], z = x => Math.abs(x) < .005 ? 0 : x;
+    el.innerHTML = `<svg class="dcg" viewBox="0 0 660 340" role="img" aria-label="Rangkaian ${s.l} dengan sumber ${s.v} volt"><path d="${kawat}" fill="none" stroke="#0e2a3f" stroke-width="4"/><path d="M36 160H84M48 200H72" stroke="#0e2a3f" stroke-width="5"/><path d="M60 145V160M60 200V215" stroke="#0e2a3f" stroke-width="4"/><text x="92" y="186">${s.v} V</text>${komp}${tt.map(t => `<circle cx="${pos[t][0]}" cy="${pos[t][1]}" r="16" fill="${t == st.m ? '#b93419' : t == st.h ? '#0e2a3f' : '#ffd166'}" stroke="#0e2a3f" stroke-width="3"/><text x="${pos[t][0]}" y="${pos[t][1] + 6}" text-anchor="middle" style="fill:${t == st.m || t == st.h ? '#fff' : '#0e2a3f'}">${t}</text>`).join('')}</svg>
+<div class="ukur"><div><small>Tegangan ${st.m} ke ${st.h}</small>${F(z(u))} V</div><div><small>Arus dari sumber</small>${F(z(H.i * 1000) > 1e5 ? 1e5 : z(H.i * 1000))} mA</div></div>
+${[['m', 'Probe merah'], ['h', 'Probe hitam']].map(([k, n]) => `<fieldset><legend>${n}</legend><div class="sg">${tt.map(t => `<button type="button" data-p="${k}${t}" aria-pressed="${st[k] == t}">${t}</button>`).join('')}</div></fieldset>`).join('')}
+<fieldset><legend>Komponen yang rusak</legend><div class="sg">${s.r.map(([n]) => `<button type="button" data-n="${n}" aria-pressed="${st.n == n}">${n}</button>`).join('')}</div></fieldset>
+<fieldset><legend>Jenis kerusakan</legend><div class="sg">${[['putus', 'Putus'], ['short', 'Short']].map(([k, n]) => `<button type="button" data-j="${k}" aria-pressed="${st.j == k}">${n}</button>`).join('')}</div></fieldset>
+<button class="tb o" data-g ${st.n && st.j ? '' : 'disabled'}>Ganti komponen</button><div aria-live="polite">${st.f || ''}</div>`;
+    el.querySelectorAll('[data-p],[data-n],[data-j]').forEach(b => b.onclick = () => { const x = b.dataset; let q; if (x.p) { st[x.p[0]] = x.p.slice(1); q = `[data-p="${x.p}"]`; } else if (x.n) { st.n = x.n; q = `[data-n="${x.n}"]`; } else { st.j = x.j; q = `[data-j="${x.j}"]`; } st.f = ''; lukis(); el.querySelector(q)?.focus({ preventScroll: true }); });
+    el.querySelector('[data-g]').onclick = () => { const X = hitungDC(s, [st.n, st.j]); /* dua cabang paralel yang short memberi pembacaan sama, jadi keduanya diterima */
+      if (Math.abs(X.i - H.i) < 1e-6 && tt.every(t => Math.abs(X.V[t] - H.V[t]) < 1e-3)) { st.f = `<div class="fb ya"><p><b>Tepat</b></p><p>${st.n} ${st.j}. Arus normalnya ${F(hitungDC(s).i * 1000)} mA, dan sekarang sudah kembali.</p></div>`; lukis(); el.querySelector('[data-g]').disabled = true; tuntas(`${st.n} ${st.j}, terbaca ${F(z(H.i * 1000))} mA dari normal ${F(hitungDC(s).i * 1000)} mA`); } else { st.f = `<div class="fb"><p><b>Belum ketemu</b></p><p>Hitung dulu arus normal rangkaian ini, lalu bandingkan. Komponen putus menahan seluruh tegangan di jalurnya, sedangkan komponen short tegangannya nol.</p></div>`; lukis(); } };
+  }; lukis(); return () => { };
+}
+
+/* ---------- pilih nilai, tinjau, geser ---------- */
+function atur(el, s, tuntas) {
+  const a = s.v.map(v => v[1][0]), f = x => typeof x == 'number' ? F(x, 5) : x;
+  el.innerHTML = `<div class="pil">${s.v.map((v, i) => `<label>${v[0]}<select data-i="${i}">${v[1].map((x, j) => `<option value="${j}">${f(x)} ${v[2]}</option>`).join('')}</select></label>`).join('')}</div><div data-b></div><div class="brs" style="margin-top:14px"><button class="tb o">Ajukan pilihan</button></div><div data-f aria-live="polite"></div>`;
+  const b = el.querySelector('[data-b]'), fb = el.querySelector('[data-f]'), lukis = () => { const h = s.f(a); b.innerHTML = `<div class="hsl">${h.b.map(([n, x]) => `<div>${n}<b>${x}</b></div>`).join('')}</div>${h.g || ''}`; return h; }; lukis();
+  el.querySelectorAll('select').forEach(x => x.onchange = () => { a[x.dataset.i] = s.v[x.dataset.i][1][x.value]; fb.innerHTML = ''; lukis(); });
+  el.querySelector('.tb').onclick = () => { const h = lukis(); fb.innerHTML = `<div class="fb ${h.ok ? 'ya' : ''}"><p><b>${h.ok ? 'Disetujui' : 'Dikembalikan'}</b></p><p>${h.ok ? 'Semua syarat terpenuhi.' : h.p}</p></div>`; if (h.ok) tuntas(s.v.map((v, i) => `${v[0]} ${f(a[i])} ${v[2]}`.trim()).join('; ')); };
+  return () => { };
+}
+function tinjau(el, s, tuntas) {
+  el.innerHTML = `<div class="tj">${s.i.map((x, i) => `<label><input type="checkbox" data-i="${i}"><span>${x[0]}<small></small></span></label>`).join('')}</div><button class="tb o">Kirim tinjauan</button><div data-f aria-live="polite"></div>`;
+  const c = [...el.querySelectorAll('input')], fb = el.querySelector('[data-f]'); let coba = 0;
+  c.forEach(x => x.onchange = () => { fb.innerHTML = ''; x.closest('label').className = ''; });
+  el.querySelector('.tb').onclick = () => { coba++; const sl = s.i.filter((x, i) => c[i].checked != !!x[1]).length, ok = !sl; if (ok || coba >= 2) s.i.forEach((x, i) => { const l = c[i].closest('label'), b = c[i].checked == !!x[1]; l.className = b ? 'bn' : 'sl'; l.querySelector('small').textContent = ok || !b ? x[2] : ''; });
+    fb.innerHTML = `<div class="fb ${ok ? 'ya' : ''}"><p><b>${ok ? 'Tinjauan tepat' : `${sl} butir belum tepat`}</b></p><p>${ok ? 'Alasan tiap butir ada di atas.' : coba < 2 ? 'Baca lagi tiap butir, lalu kirim ulang.' : 'Alasannya sudah ditampilkan di butir yang merah. Betulkan, lalu kirim lagi.'}</p></div>`; if (ok) tuntas('Temuan: ' + s.i.filter(x => x[1]).map(x => x[0].replace(/<[^>]+>/g, '')).join(' | ')); };
+  return () => { };
+}
+function geser(el, s) {
+  const a = s.v.map(v => v[4]); el.innerHTML = `<div class="gs">${s.v.map((v, i) => `<label><span>${v[0]}</span><input type="range" min="${v[1]}" max="${v[2]}" step="${v[3]}" value="${v[4]}" data-i="${i}"><output></output></label>`).join('')}</div><div data-b></div>`;
+  const l = () => { el.querySelectorAll('output').forEach((o, i) => o.textContent = `${F(a[i], 6)} ${s.v[i][5]}`); el.querySelector('[data-b]').innerHTML = `<div class="hsl">${s.f(a).map(([n, x]) => `<div>${n}<b>${x}</b></div>`).join('')}</div>${s.g ? s.g(a) : ''}`; }; el.querySelectorAll('input').forEach(x => x.oninput = () => { a[x.dataset.i] = +x.value; l(); }); l(); return () => { };
+}
+function kalibrasi(el, s, tuntas) {
+  const off = pilih([-1, 1]) * A(25, 80) / 100, g = 1 + pilih([-1, 1]) * A(25, 80) / 1000, tt = [0, 25, 50, 75, 100], i = (p, z, k) => 4 + off + z + .16 * p * g * k, err = (p, z, k) => (i(p, z, k) - 4 - .16 * p) / 16 * 100; let z = 0, k = 1;
+  const fe = x => (x >= .005 ? '+' : x <= -.005 ? '−' : '') + F(Math.abs(x) < .005 ? 0 : Math.abs(x), 2) + '%', awal = Math.max(...tt.map(p => Math.abs(err(p, 0, 1))));
+  el.innerHTML = `<div class="gul"><table><thead><tr><th>Titik</th><th>Seharusnya</th><th>As-found</th><th>Sekarang</th><th>Kesalahan</th></tr></thead><tbody></tbody></table></div><div class="gs" style="margin-top:12px"><label><span>Zero</span><input type="range" id="kz" min="-1.2" max="1.2" step="0.01" value="0"><output></output></label><label><span>Span</span><input type="range" id="ks" min="-12" max="12" step="0.1" value="0"><output></output></label></div><div class="brs" style="margin-top:12px"><button class="tb o">Simpan as-left</button></div><div data-f aria-live="polite"></div>`;
+  const lukis = () => { z = +el.querySelector('#kz').value; k = 1 + el.querySelector('#ks').value / 100; const o = el.querySelectorAll('output'); o[0].textContent = F(z) + ' mA'; o[1].textContent = F((k - 1) * 100) + ' %'; el.querySelector('tbody').innerHTML = tt.map(p => { const e = err(p, z, k); return `<tr><td>${p}%</td><td>${F(4 + .16 * p)} mA</td><td>${F(i(p, 0, 1), 4)}</td><td>${F(i(p, z, k), 4)}</td><td style="font-weight:600;color:var(${Math.abs(e) <= .25 ? '--h' : '--m'})">${fe(e)}</td></tr>`; }).join(''); }; lukis();
+  el.querySelectorAll('input').forEach(x => x.oninput = () => { el.querySelector('[data-f]').innerHTML = ''; lukis(); });
+  el.querySelector('.tb').onclick = () => { const m = Math.max(...tt.map(p => Math.abs(err(p, z, k)))), ok = m <= .25, e0 = Math.abs(err(0, z, k)); el.querySelector('[data-f]').innerHTML = `<div class="fb ${ok ? 'ya' : ''}"><p><b>${ok ? 'Lolos toleransi' : 'Masih di luar toleransi'}</b></p><p>${ok ? `Kesalahan terbesar turun dari ${F(awal, 2)}% menjadi ${F(m, 2)}% span.` : e0 > .25 ? 'Titik 0% belum benar. Setel zero dulu.' : 'Nolnya sudah benar. Sekarang setel span sambil melihat titik 100%.'}</p></div>`; if (ok) tuntas(`As-found maksimum ${F(awal, 2)}% span, as-left ${F(m, 2)}% span. Zero digeser ${F(z)} mA, span ${F((k - 1) * 100)}%`); };
+  return () => { };
+}
+const ALAT = { kalibrasi, ladder, dc, atur, tinjau, geser };
+
+/* ---------- halaman ---------- */
+const rujukan = id => (RUJUKAN[id] || []).length ? `<div class="kt"><h2 style="margin-bottom:8px">Baca lebih dalam</h2><ul class="dft">${RUJUKAN[id].map(([k, h]) => `<li><a href="${PUSTAKA[k].u}" target="_blank" rel="noopener">${PUSTAKA[k].n}<span>${h || (PUSTAKA[k].w ? 'Halaman web' : 'PDF')}</span></a></li>`).join('')}</ul></div>` : '';
+const LANGKAH = ['Masalah', 'Konsep', 'Contoh', 'Latihan', 'Perbaikan'];
+const urai = h => { const d = document.createElement('div'); d.innerHTML = h; return d; }, rumusDi = m => [...urai(m.k + (m.c || '')).querySelectorAll('.rumus')].map(x => x.innerHTML);
+const DIBINGKAI = (() => { try { return self !== top; } catch { return true; } })();
+const NAV = [['pabrik', 'Pabrik'], ['cari', 'Cari'], ['ulangan', 'Ulangan'], ['pustaka', 'Pustaka'], ['karier', 'Karier'], ['portofolio', 'Portofolio'], ['profil', 'Profil']];
+GAMBAR.IKON.Pustaka = 'M4 5c3-1 6-1 8 1c2-2 5-2 8-1v14c-3-1-6-1-8 1c-2-2-5-2-8-1ZM12 6v14';
+GAMBAR.IKON.Cari = 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13ZM15.5 15.5L20.5 20.5';
+const ikon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GAMBAR.IKON[n]}"/></svg>`, nama = () => HUB.ambil('profil/aku')?.nama || 'Teknisi baru';
+function rangka(h) { const j = jatuh().length, ak = ['ruang', 'misi', 'ujian', 'target'].includes(h) ? 'pabrik' : h;
+  $('sisi').innerHTML = `<a href="#pabrik" class="logo" aria-label="Xaelectro, ke pabrik"><svg class="logo" viewBox="-56 10 752 724" aria-hidden="true">${GAMBAR.LOGO}</svg></a><nav aria-label="Menu utama">${NAV.map(([k, n]) => `<a href="#${k}" class="${k == ak ? 'on' : ''}${k == 'cari' ? ' dk' : ''}"${k == ak ? ' aria-current="page"' : ''}>${ikon(n)}${n}${k == 'ulangan' && j ? `<b>${j}</b>` : ''}</a>`).join('')}</nav><div class="aku"><b>${esc(nama())}</b>${jabatan()}</div>`;
+  $('atas').innerHTML = `<svg viewBox="-16 -10 930 128" role="img" aria-label="Xaelectro">${GAMBAR.DATAR}</svg><div><span>${beruntun()} hari</span><a href="#cari" aria-label="Cari materi dan rumus">${ikon('Cari')}</a></div>`; }
+let indeks = null, katanya = '';
+const H = {
+  pabrik() {
+    const b = berikut(), j = jatuh(), sn = senin(), br = beruntun(), J = jatah(), tj = tujuan();
+    isi.innerHTML = `<div class="dua"><div>${gedung()}</div><div class="tum">
+<section class="misi1">${b ? `<div style="font-weight:600">${ruang(b.a).n}, level ${LEVEL[b.l]}</div><h1>${b.n}</h1><p>${b.m}</p><a class="tb lebar" href="${b.h}">${b.h.startsWith('#ujian') ? 'Mulai ujian' : b.s ? 'Lanjut dari langkah ' + LANGKAH[b.s] : totalLulus() || mulai(b.a) ? 'Lanjut misi' : 'Mulai misi pertama'}</a>` : `<h1>Seluruh pabrik sudah kamu kuasai</h1><p>Jaga ingatanmu lewat ulangan, dan lengkapi portofoliomu.</p><a class="tb lebar" href="#ulangan">Buka ulangan</a>`}</section>
+<section class="kt"><h2>${!J.sisa ? 'Jalurmu tuntas' : J.lewat ? 'Tanggal target sudah lewat' : 'Target minggu ini'}</h2>${J.sisa && !J.lewat ? `<p style="margin:6px 0 8px"><b>${J.ini} dari ${J.perlu} misi</b></p><div class="bar" style="margin-bottom:12px"><i style="width:${Math.min(100, J.ini / J.perlu * 100)}%"></i></div>` : ''}<p class="sm" style="margin:6px 0 10px">${tj ? 'Jalur ' + tj.n : 'Semua materi'}, ${J.total - J.sisa} dari ${J.total} misi. ${J.sisa ? `Selesai sebelum ${tglPanjang(target().d)}.` : ''}</p><a href="#target">Atur target</a></section>
+<section class="kt"><h2>Ulangan hari ini</h2><p style="margin:6px 0 12px">${j.length ? `${j.length} soal lama perlu diingat lagi.` : 'Belum ada yang jatuh tempo.'}</p>${j.length ? '<a class="tb g lebar" href="#ulangan">Kerjakan ulangan</a>' : ''}</section>
+<section class="kt"><h2>${br ? br + ' hari beruntun' : 'Mulai hari pertamamu'}</h2><div class="har">${['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d, i) => `<div class="${HUB.ambil('hari/' + tambahHari(sn, i)) ? 'ada' : ''}"><i></i>${d}</div>`).join('')}</div></section>
+<section class="kt"><h2>Jabatan: ${jabatan()}</h2><p style="margin:6px 0 0">${(x => x ? `${x[0] - totalLulus()} level lagi menjadi ${x[1]}.` : 'Jabatan tertinggi di pabrik ini.')(JABATAN.find(x => x[0] > totalLulus()))}</p></section></div></div>`;
+  },
+  ruang(id) {
+    const r = ruang(id), i = RUANG.indexOf(r); if (!r) return H.pabrik(); const ms = MATERI[id];
+    isi.innerHTML = `<p><a href="#pabrik">Kembali ke pabrik</a></p><div class="tum" style="max-width:900px"><div class="gbr"><svg viewBox="0 0 350 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${isiRuang(i)}</svg></div><div><h1>${r.n}</h1><p style="margin:6px 0 0">${r.t}, dari Dasar sampai Expert.</p></div>
+${LEVEL.map((l, k) => { const ls = lulus(id, k); const mm = ms.filter(m => m.lv == k); return `<section class="lv ${ls ? 'sel' : ''}"><header><h2>${l}</h2><a class="tb ${mm.every(m => selesai(m.id)) && !ls ? 'o' : 'g'}" href="#ujian-${id}-${k}">${ls ? 'Ujian lagi' : 'Ujian level'}</a></header><ul class="dft">${mm.map(m => `<li><a href="#misi-${m.id}">${m.n}${selesai(m.id) ? '<span class="ok">Selesai</span>' : '<span>Buka</span>'}</a></li>`).join('')}</ul></section>`; }).join('')}
+<p class="sm">Sudah paham isinya? Langsung ambil ujian levelnya: 10 soal, minimal 8 benar, lalu satu perbaikan.</p></div>`;
+  },
+  misi(id) {
+    const m = MISI[id]; if (!m) return H.pabrik(); const awal = selesai(id) ? 0 : Math.min(4, HUB.ambil('langkah/' + id)?.l || 0), rm = rumusDi(m); let l = 0, jauh = selesai(id) ? 4 : awal;
+    isi.innerHTML = `<p><a href="#ruang-${m.r}">${ruang(m.r).n}</a>, ${LEVEL[m.lv]}</p><h1>${m.n}</h1><div class="lngk">${LANGKAH.map((n, i) => `<button type="button" data-i="${i}">${n}</button>`).join('')}</div><div class="mis"><div class="isi" id="lk"></div><aside class="tum">${rm.length ? `<section class="kt"><h2>Rumus misi ini</h2>${rm.map(x => `<p class="rumus">${x}</p>`).join('')}</section>` : ''}<section class="kt"><h2>Level ${LEVEL[m.lv]}</h2><ul class="dft">${MATERI[m.r].filter(x => x.lv == m.lv).map(x => `<li><a href="#misi-${x.id}"${x.id == id ? ' aria-current="page"' : ''}>${x.n}${selesai(x.id) ? '<span class="ok">Selesai</span>' : ''}</a></li>`).join('')}<li><a href="#ujian-${m.r}-${m.lv}">Ujian level${lulus(m.r, m.lv) ? '<span class="ok">Lulus</span>' : ''}</a></li></ul></section></aside></div>`;
+    const lk = $('lk'), ke = n => { hentikan(); hentikan = () => { }; l = n; jauh = Math.max(jauh, n); document.querySelectorAll('.lngk button').forEach((b, i) => { b.className = i == l ? 'on' : i <= jauh ? 'sd' : ''; b.disabled = i > jauh; b.toggleAttribute('aria-current', i == l); b.onclick = () => ke(i); }); if (n > (HUB.ambil('langkah/' + id)?.l || 0) && !selesai(id)) HUB.tulis('langkah/' + id, { l: n }); isiLangkah[n](); scrollTo(0, 0); };
+    const maju = t => `<div class="brs" style="margin-top:18px"><button class="tb o" id="mj">${t}</button></div>`, pasang = () => $('mj').onclick = () => ke(l + 1);
+    const isiLangkah = [
+      () => { lk.innerHTML = `<div class="kt"><p class="soal">${m.m}</p><p>Baca konsepnya, coba simulasinya, lalu perbaiki gangguannya sendiri di langkah terakhir.</p>${maju('Pelajari konsepnya')}</div>`; pasang(); },
+      () => { lk.innerHTML = `<div class="kt">${m.k}</div>${m.f ? '<div class="kt"><h2 style="margin-bottom:14px">Coba sendiri</h2><div id="fg"></div></div>' : ''}${maju('Lihat contoh')}`; if (m.f) hentikan = ALAT[m.f.j]($('fg'), m.f); pasang(); },
+      () => { lk.innerHTML = `<div class="kt">${m.c}</div>${rujukan(id)}${maju('Mulai latihan')}`; pasang(); },
+      () => kuis(lk, m.q.map((_, i) => id + '-' + i), { jadwal: true, selesai: (b, t) => { lk.innerHTML = `<div class="kt"><h2>${b} dari ${t} benar di percobaan pertama</h2><p style="margin-top:8px">Soal-soal ini akan muncul lagi di Ulangan supaya tidak lupa.</p>${maju('Perbaiki gangguannya')}</div>`; pasang(); } }),
+      () => { lk.innerHTML = `<div class="kt"><div class="soal">${m.r2.d}</div><div id="fg"></div><div id="sl"></div></div>`; hentikan = ALAT[m.r2.j]($('fg'), m.r2, bukti => { tuntas(m, bukti); const b = berikut(); $('sl').innerHTML = `<div class="brs" style="margin-top:16px"><a class="tb" href="#ruang-${m.r}">Selesai</a>${b ? `<a class="tb g" href="${b.h}">Lanjut: ${b.n}</a>` : ''}</div>`; rangka('misi'); }); }
+    ]; ke(awal);
+  },
+  ujian(r, lv) {
+    lv = +lv; const ms = (MATERI[r] || []).filter(m => m.lv == lv).map(m => MISI[m.id]); if (!ms.length) return H.pabrik(); const u = ruang(r);
+    isi.innerHTML = `<p><a href="#ruang-${r}">${u.n}</a></p><h1>Ujian ${LEVEL[lv]}</h1><div class="isi" id="lk" style="margin-top:18px"></div>`; const lk = $('lk');
+    lk.innerHTML = `<div class="kt"><p>10 soal campuran tanpa pembahasan. Minimal 8 benar, lalu satu perbaikan gangguan.</p><p>Kalau belum lulus, kamu bisa mengulang kapan saja dengan soal baru.</p><button class="tb o" id="mj">Mulai ujian</button></div>`;
+    $('mj').onclick = () => kuis(lk, acak(ms.flatMap(m => m.q.map((_, i) => m.id + '-' + i))).slice(0, 10), { ujian: true, selesai: (b, t, sl) => {
+      const ok = b >= 8, bahas = sl.length ? `<h3 style="margin:18px 0 8px">Yang perlu dilihat lagi</h3>${sl.map(x => `<div class="fb nt"><p>${x.q.t}</p><p>Jawabanmu ${esc(x.isian)}. Yang benar <b>${jawabTeks(x.q)}</b>. ${x.q.b}</p></div>`).join('')}` : ''; sl.forEach(x => jadwal(x.k, false));
+      lk.innerHTML = `<div class="kt"><h2>${b} dari ${t} benar</h2><p style="margin-top:8px">${ok ? 'Tinggal satu perbaikan untuk lulus.' : 'Belum sampai 8. Buka misinya lagi, lalu coba ujian baru.'}</p><div class="brs"><button class="tb o" id="mj">${ok ? 'Lanjut ke perbaikan' : 'Coba ujian baru'}</button><a class="tb g" href="#ruang-${r}">Ke daftar misi</a></div>${bahas}</div>`;
+      $('mj').onclick = () => { if (!ok) return H.ujian(r, lv); const m = pilih(ms); lk.innerHTML = `<div class="kt"><div class="soal">${m.r2.d}</div><div id="fg"></div><div id="sl"></div></div>`; hentikan = ALAT[m.r2.j]($('fg'), m.r2, bukti => { tuntas(m, bukti, true); const jl = jabatan(); HUB.tulis(`level/${r}-${lv}`, { t: hariIni(), n: b }); const jb = jabatan(); rangka('ujian'); kabari('Level lulus'); const gr = GAMBAR.RUANG[RUANG.indexOf(u)]; $('sl').innerHTML = `<div class="gbr nyala" style="margin-top:16px"><svg viewBox="0 0 350 156" aria-hidden="true">${redup(gr[0])}</svg><svg viewBox="0 0 350 156" aria-hidden="true">${isiRuang(RUANG.indexOf(u))}</svg></div><div class="fb ya"><p><b>${u.n} level ${LEVEL[lv]} lulus</b></p><p>${jb != jl ? `Kamu naik jabatan menjadi ${jb}.` : lv < 3 ? `Berikutnya level ${LEVEL[lv + 1]}.` : 'Semua level di ruang ini sudah tuntas.'}</p></div><div class="brs" style="margin-top:16px"><a class="tb" href="#pabrik">Lihat pabrik</a><a class="tb g" href="#ruang-${r}">Ke ruang ini</a></div>`; $('sl').scrollIntoView({ block: 'nearest' }); }); };
+    } });
+  },
+  ulangan() {
+    const j = acak(jatuh()).slice(0, 20), tot = HUB.semua('ulang').length, U = HUB.semua('ulang').filter(([k]) => MISI[k.split('-')[0]]), lemah = Object.entries(U.reduce((h, [k, v]) => { if (!v.b) { const m = k.split('-')[0]; h[m] = (h[m] || 0) + 1; } return h; }, {})).filter(([m, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 5), kuat = U.filter(([, v]) => v.b > 1).length, nx = HUB.semua('ulang').map(x => x[1].d).filter(d => d > hariIni()).sort()[0];
+    isi.innerHTML = `<h1>Ulangan</h1><div class="isi" id="lk" style="margin-top:18px"><div class="kt">${j.length ? `<p>${j.length} soal jatuh tempo hari ini. Yang benar muncul lagi makin jarang: 1, 3, 7, 14, lalu 30 hari. Yang salah kembali besok.</p><button class="tb o" id="mj">Mulai ulangan</button>` : tot ? `<p>Tidak ada yang jatuh tempo hari ini. Ulangan berikutnya ${new Date(nx + 'T12:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}.</p><a class="tb" href="#pabrik">Lanjut belajar</a>` : '<p>Selesaikan latihan di satu misi dulu. Soalnya akan muncul di sini mulai besok.</p><a class="tb" href="#pabrik">Pilih misi</a>'}</div>${tot ? `<div class="kt"><h2>${kuat} dari ${U.length} soal sudah melekat</h2><p style="margin:6px 0 10px">Dihitung melekat kalau tetap benar setelah diulang seminggu kemudian.</p><div class="bar" style="margin:0"><i style="width:${kuat / U.length * 100}%"></i></div></div>` : ''}${lemah.length ? `<div class="kt"><h2 style="margin-bottom:8px">Perlu diperkuat</h2><ul class="dft">${lemah.map(([m, n]) => `<li><a href="#misi-${m}">${MISI[m].n}<span>${n} soal belum kuat</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
+    if (j.length) $('mj').onclick = () => kuis($('lk'), j, { jadwal: true, asal: true, selesai: (b, t) => { rangka('ulangan'); $('lk').innerHTML = `<div class="kt"><h2>${b} dari ${t} masih kamu ingat</h2><p style="margin-top:8px">${b < t ? 'Yang salah akan muncul lagi besok.' : 'Semua mundur ke jadwal yang lebih jarang.'}</p><a class="tb" href="#pabrik">Kembali ke pabrik</a></div>`; } });
+  },
+  karier() {
+    isi.innerHTML = `<h1>Peta Karier</h1><p style="max-width:760px;margin-top:8px">Tiap kartu berasal dari satu lowongan asli. Daftar level di bawahnya adalah saran belajar dari tugas di lowongan itu, bukan syarat resmi.</p>${['Tambang', 'Migas', 'Otomasi'].map(j => `<h2 style="margin:24px 0 12px">${j}</h2><div class="kr">${KARIER.filter(k => k.j == j).map(k => { const s = k.b.filter(([r, l]) => lulus(r, l)).length; return `<article class="kt"><h3>${k.n}</h3><p style="margin:6px 0 0">${k.s}.</p><ul class="but">${k.b.map(([r, l]) => `<li><a href="#ruang-${r}">${ruang(r).n}, ${LEVEL[l]}</a><span${lulus(r, l) ? ' style="color:var(--h);font-weight:600"' : ''}>${lulus(r, l) ? 'Lulus' : MATERI[r] ? 'Belum' : 'Segera'}</span></li>`).join('')}</ul><p class="sm" style="margin:0">${s} dari ${k.b.length} siap. <a href="${k.u}" target="_blank" rel="noopener">Sumber lowongan</a>: ${k.w}.</p><button class="tb ${target().k == k.n ? '' : 'g'}" style="margin-top:14px" data-t="${KARIER.indexOf(k)}" aria-pressed="${target().k == k.n}">${target().k == k.n ? 'Targetmu sekarang' : 'Jadikan target'}</button></article>`; }).join('')}</div>`).join('')}
+<div class="krd"><p>Sampel ini kecil dan dikumpulkan Desember 2026. Beberapa lowongan sudah tutup atau tidak bertanggal, jadi pakai sebagai contoh persyaratan. Posisi engineer migas yang terbaca meminta sarjana, jadi pertimbangkan lanjut D4 atau S1 kalau itu tujuanmu.</p><p>Jabatan di pabrik ini hanya bagian dari permainan.</p></div>`;
+    isi.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const n = KARIER[b.dataset.t].n; HUB.tulis('profil/target', { ...target(), k: target().k == n ? '' : n }); const y = scrollY; H.karier(); scrollTo(0, y); isi.querySelector(`[data-t="${b.dataset.t}"]`).focus({ preventScroll: true }); kabari(target().k ? 'Target disimpan' : 'Target dilepas'); });
+  },
+  target() {
+    const t = target(); isi.innerHTML = `<p><a href="#pabrik">Kembali ke pabrik</a></p><h1>Atur target</h1><div class="isi" style="margin-top:18px"><div class="kt"><form class="frm" id="ft"><label>Tujuan<select id="tk" style="min-height:50px;border:2px solid var(--g);border-radius:10px;padding:0 12px;background:#fff;font-weight:600;width:100%"><option value="">Semua materi</option>${['Tambang', 'Migas', 'Otomasi'].map(j => `<optgroup label="${j}">${KARIER.filter(k => k.j == j).map(k => `<option${k.n == t.k ? ' selected' : ''}>${esc(k.n)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>Selesai sebelum<input type="date" id="td" value="${t.d}" min="${tambahHari(hariIni(), 7)}" required></label><p id="tp" style="margin:0" aria-live="polite"></p><button class="tb o">Simpan target</button></form></div></div>`;
+    const lihat = () => { const ada = HUB.ambil, x = { k: $('tk').value, d: $('td').value || t.d }; HUB.ambil = p => p == 'profil/target' ? x : ada(p); try { const J = jatah(); $('tp').innerHTML = J.sisa ? `${J.sisa} misi lagi, sekitar <b>${J.perlu} misi per minggu</b>.` : 'Semua misi di jalur ini sudah selesai.'; } finally { HUB.ambil = ada; } }; lihat(); $('tk').onchange = $('td').oninput = lihat;
+    $('ft').onsubmit = e => { e.preventDefault(); HUB.tulis('profil/target', { k: $('tk').value, d: $('td').value }); location.hash = '#pabrik'; };
+  },
+  cari() {
+    isi.innerHTML = `<h1>Cari materi dan rumus</h1><form class="cr" role="search" style="margin:14px 0 20px"><label class="srl" for="cq">Kata yang dicari</label><input id="cq" type="search" placeholder="Misalnya 4–20 mA, interlock, PID" autocomplete="off" value="${esc(katanya)}"></form><div id="ch" aria-live="polite"></div>`;
+    indeks ??= Object.values(MISI).map(m => ({ m, n: m.n.toLowerCase(), t: urai([m.m, m.k, m.c].join(' ').replace(/<\/(p|li|td|th|tr|h\d)>/g, ' ')).textContent.replace(/\s+/g, ' '), r: rumusDi(m) }));
+    const kartuRumus = l => `<div class="rm">${l.map(([x, m]) => `<a href="#misi-${m.id}"><p class="rumus">${x}</p><span class="sm">${m.n}</span></a>`).join('')}</div>`, rata = x => x.toLowerCase().replace(/[–−]/g, '-');
+    const cari = () => { katanya = $('cq').value; const kt = rata(katanya).split(/\s+/).filter(Boolean);
+      if (!kt.length) { $('ch').innerHTML = URUT.map(r => { const l = indeks.filter(x => x.m.r == r).flatMap(x => x.r.map(y => [y, x.m])); return l.length ? `<h2 style="margin:20px 0 12px">${ruang(r).n}</h2>${kartuRumus(l)}` : ''; }).join(''); return; }
+      const h = indeks.map(x => { const n = rata(x.n), t = rata(x.t); return { x, t, s: kt.every(k => n.includes(k) || t.includes(k)) ? kt.reduce((a, k) => a + (n.includes(k) ? 20 : 0) + Math.min(8, t.split(k).length - 1), 0) : 0 }; }).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 25);
+      const potong = ({ x, t }) => { const i = Math.max(0, ...kt.map(k => t.indexOf(k)).filter(i => i >= 0).slice(0, 1)), a = Math.max(0, i - 50), p = x.t.slice(a, a + 150); let o = '', j = 0; const q = rata(p); while (j < p.length) { const k = kt.find(k => q.startsWith(k, j)); if (k) { o += `<mark>${esc(p.slice(j, j + k.length))}</mark>`; j += k.length; } else o += esc(p[j++]); } return (a ? '… ' : '') + o + ' …'; };
+      const rl = indeks.flatMap(x => x.r.map(y => [y, x.m])).filter(([y, m]) => { const t = rata(urai(y).textContent + ' ' + m.n); return kt.every(k => t.includes(k)); });
+      $('ch').innerHTML = h.length ? `<div class="kt" style="max-width:900px"><ul class="hs">${h.map(z => `<li><a href="#misi-${z.x.m.id}"><b>${z.x.m.n}</b><small>${ruang(z.x.m.r).n}, ${LEVEL[z.x.m.lv]}</small><small>${potong(z)}</small></a></li>`).join('')}</ul></div>${rl.length ? `<h2 style="margin:24px 0 12px">Rumus</h2>${kartuRumus(rl)}` : ''}` : `<div class="kt" style="max-width:760px"><p>Tidak ada materi yang memuat semua kata itu. Coba satu kata saja, misalnya "relay" atau "alarm".</p></div>`; };
+    $('cq').oninput = cari; isi.querySelector('.cr').onsubmit = e => e.preventDefault(); cari(); if (matchMedia('(hover:hover)').matches) $('cq').focus({ preventScroll: true });
+  },
+  pustaka() {
+    const k = Object.values(PUSTAKA), kartu = x => `<article class="kt"><h3>${x.n}</h3><p class="sm" style="margin:4px 0 8px">${x.p}. ${x.l}.</p>${x.i ? `<p>${x.i}</p>` : ''}<a class="tb g" href="${x.u}" target="_blank" rel="noopener">${x.w ? 'Buka halaman' : 'Buka PDF'}</a></article>`;
+    isi.innerHTML = `<h1>Pustaka</h1><p style="max-width:760px;margin-top:8px">Semua bacaan di sini gratis dan berbahasa Inggris, dari penerbit aslinya atau perpustakaan universitas. Tautannya ada di langkah Contoh pada sebagian besar misi. Nomor halaman hanya ditulis untuk bagian yang sudah dicek.</p><h2 style="margin:20px 0 12px">Dipakai menulis materi</h2><div class="kr">${k.filter(x => x.d).map(kartu).join('')}</div><h2 style="margin:28px 0 12px">Bacaan lanjutan</h2><div class="kr">${k.filter(x => !x.d && x.i).map(kartu).join('')}</div><h2 style="margin:28px 0 12px">Modul pendek per topik</h2><div class="kt"><p>Seri ModEL oleh Tony R. Kuphaldt, CC BY 4.0.</p><ul class="dft">${k.filter(x => !x.d && !x.i).map(x => `<li><a href="${x.u}" target="_blank" rel="noopener">${x.n}<span>PDF</span></a></li>`).join('')}</ul></div><div class="krd"><p>Penjelasan, contoh, dan soal di Xaelectro ditulis ulang dalam bahasa Indonesia, bukan salinan. Penulis PDF tidak terlibat dan tidak mengesahkan web ini.</p></div>`;
+  },
+  portofolio() {
+    const d = HUB.semua('porto').filter(([k]) => MISI[k]).sort((a, b) => b[1].t.localeCompare(a[1].t));
+    isi.innerHTML = `<h1>Portofolio</h1><p style="max-width:760px;margin-top:8px">Setiap perbaikan yang berhasil tercatat di sini sebagai laporan singkat.</p>${d.length ? `<div class="brs" style="margin-bottom:16px">${DIBINGKAI ? '' : '<button class="tb" id="un">Unduh laporan</button>'}<button class="tb g" id="sa">Salin laporan</button><span role="status" id="saP"></span></div><div class="tum" style="max-width:900px">${d.map(([k, v]) => `<article class="kt"><h3>${MISI[k].n}</h3><p class="sm" style="margin:4px 0 8px">${ruang(MISI[k].r).n}, ${LEVEL[MISI[k].lv]}, ${v.t}</p><p>${MISI[k].m}</p><p style="margin:0"><b>Tindakan:</b> ${esc(v.b)}</p></article>`).join('')}</div>` : '<div class="kt" style="max-width:760px"><p>Belum ada laporan. Selesaikan satu misi sampai langkah Perbaikan.</p><a class="tb" href="#pabrik">Pilih misi</a></div>'}`;
+    if (d.length) { const t = `LAPORAN LATIHAN XAELECTRO\nNama: ${nama()}\nCatatan: hasil simulasi belajar, bukan sertifikat kompetensi.\n\n` + d.map(([k, v]) => `${v.t}  ${MISI[k].n} (${ruang(MISI[k].r).n}, ${LEVEL[MISI[k].lv]})\nMasalah : ${MISI[k].m}\nTindakan: ${v.b}\n`).join('\n'); $('sa').onclick = async () => { try { await navigator.clipboard.writeText(t); $('saP').textContent = 'Laporan tersalin.'; } catch { $('saP').textContent = 'Browser menolak menyalin.'; } };
+      if ($('un')) $('un').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = 'laporan-xaelectro.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }; }
+  },
+  profil() {
+    const s = HUB.status();
+    isi.innerHTML = `<h1>Profil</h1><div class="tum" style="max-width:760px;margin-top:18px"><section class="kt"><h2 style="margin-bottom:12px">Nama di pabrik</h2><form class="frm" id="fn"><label>Nama<input id="nm" maxlength="30" value="${esc(HUB.ambil('profil/aku')?.nama || '')}"></label><button class="tb">Simpan nama</button><p role="status" id="nP" style="margin:0"></p></form></section>
+<section class="kt"><h2 style="margin-bottom:8px">Akun</h2>${s.masuk ? `<p style="overflow-wrap:anywhere">${esc(s.email)}</p><p>${{ jalan: 'Sedang menyamakan progres.', tunggu: 'Perubahan segera dikirim.', gagal: 'Server belum terjangkau. Progres aman di perangkat ini dan dikirim lagi otomatis.' }[s.st] || 'Progres tersimpan di akunmu.'}</p><button class="tb g" id="kl">Keluar</button>` : DIBINGKAI ? '<p>Ini versi pratinjau. Progres tersimpan di browser ini saja. Login aktif di versi web yang dipasang di GitHub Pages.</p>' : `<p>Progres sekarang tersimpan di perangkat ini. Masuk supaya sama di HP dan laptop. Akun TOEIC Hunter kamu bisa dipakai.</p>${s.st == 'habis' ? '<div class="fb nt" style="margin-bottom:12px"><p>Sesi habis. Masuk lagi.</p></div>' : ''}<form class="frm" id="fa"><label>Email<input type="email" id="em" autocomplete="username" required></label><label>Password<input type="password" id="pw" autocomplete="current-password" minlength="6" required></label><div class="brs"><button class="tb" value="masuk">Masuk</button><button class="tb g" value="daftar">Daftar akun baru</button></div></form>`}<p role="status" id="aP" style="margin:12px 0 0;font-weight:600"></p></section>
+<section class="kt"><h2 style="margin-bottom:8px">Kemajuan</h2><table>${RUANG.filter(r => MATERI[r.id]).map(r => `<tr><td>${r.n}</td><td>${MATERI[r.id].filter(m => selesai(m.id)).length} dari ${MATERI[r.id].length} misi</td><td>${jmlLulus(r.id)} dari 4 level</td></tr>`).join('')}</table></section>
+<div class="krd"><p>Latihan ini memberi pengetahuan, bukan sertifikat kompetensi. Pekerjaan panel bertegangan, rangkaian keselamatan, dan area ledakan butuh praktik dengan pendampingan.</p><p>Sumber materi dan lisensinya ada di <a href="#pustaka">Pustaka</a>. Font Protest Strike dan Figtree, SIL Open Font License.</p></div></div>`;
+    $('fn').onsubmit = e => { e.preventDefault(); HUB.tulis('profil/aku', { nama: $('nm').value.trim() }); rangka('profil'); $('nP').textContent = 'Nama tersimpan.'; };
+    if (s.masuk) $('kl').onclick = () => HUB.keluar(); else if ($('fa')) $('fa').onsubmit = async e => { e.preventDefault(); const b = [...e.target.querySelectorAll('button')], d = e.submitter?.value == 'daftar', p = t => { if ($('aP')) $('aP').textContent = t; }; b.forEach(x => x.disabled = true); p(d ? 'Membuat akun…' : 'Masuk…'); try { if (d) { if (!await HUB.daftar($('em').value.trim(), $('pw').value)) p('Cek emailmu untuk konfirmasi, lalu masuk.'); } else await HUB.masuk($('em').value.trim(), $('pw').value); } catch (x) { p(HUB.arti(x)); } b.forEach(x => x.disabled = false); };
+  }
+};
+Object.values(MISI).forEach(m => { m.r2 = MATERI[m.r].find(x => x.id == m.id).r; });
+function tuntas(m, bukti, ujian) { HUB.tulis('porto/' + m.id, { t: hariIni(), b: bukti.slice(0, 600) }); catat(); if (!ujian && !selesai(m.id)) HUB.tulis('misi/' + m.id, { t: hariIni() }); kabari('Perbaikan berhasil'); }
+let hal = '';
+function buka() { document.onkeydown = null; hentikan(); hentikan = () => { }; const [h, ...a] = (location.hash.slice(1) || 'pabrik').split('-'); hal = H[h] ? h : 'pabrik'; rangka(hal); H[hal](...a); document.title = (isi.querySelector('h1')?.textContent || 'Xaelectro') + ' | Xaelectro'; scrollTo(0, 0); }
+addEventListener('hashchange', () => { buka(); isi.focus({ preventScroll: true }); });
+HUB.lihat(baru => { if (baru && !['misi', 'ujian'].includes(hal) && !(hal == 'ulangan' && isi.querySelector('.bar'))) buka(); else if (hal == 'profil' && !$('fa')) buka(); });
+buka();
+if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
