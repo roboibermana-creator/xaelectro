@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Xaelectro</title>
 <meta name="description" content="Belajar listrik, panel, PLC, dan instrumentasi dari Dasar sampai Expert dengan menghidupkan pabrik.">
-<meta name="theme-color" content="#0e2a3f">
+<meta name="theme-color" content="#081a29">
 <meta property="og:title" content="Xaelectro">
 <meta property="og:description" content="Hidupkan pabriknya, kuasai listrik, PLC, dan instrumentasi. 96 misi dari Dasar sampai Expert.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://roboibermana-creator.github.io/xaelectro/">
@@ -119,9 +119,70 @@ fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:600;padding:0;mar
  .pn .lampu{margin-left:0;width:100%}.soal{font-size:19px}
 }
 @media(prefers-reduced-motion:no-preference){.nyala svg+svg{animation:nyala 1.6s .3s both}@keyframes nyala{0%,12%,22%,40%{opacity:0}8%,16%{opacity:.7}30%{opacity:.85}46%,100%{opacity:1}}.pn .lmp i{transition:background .1s}.bar i{transition:width .3s}}
+/* ---------- tampilan malam: satu sumber cahaya, panel potongan miring ---------- */
+:root{--d:#081a29;--d2:#10293c;--d3:#1a3a51;--pt:22px}
+.app{overflow-x:clip}
+h1{font-size:40px;line-height:1.04}
+.sisi{background:var(--d);z-index:3}
+.sisi nav a{border-radius:0;color:#b9cfda;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.sisi nav a:hover{background:var(--d2);color:#fff}.sisi nav a.on{background:var(--d3);color:#fff}.sisi nav a.on svg{color:var(--o)}
+.sisi nav b{border-radius:3px}
+main{position:relative;z-index:0}
+.kt,.lv,.misi1,.gbr{border-radius:0;clip-path:polygon(0 0,calc(100% - var(--pt)) 0,100% var(--pt),100% 100%,0 100%)}
+.tb{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.tb.g{box-shadow:none;background:#d3e5e4}.tb.g:hover{background:#c0d8d7}
+.tb:focus-visible,.sisi nav a:focus-visible{outline-offset:-5px;outline-color:var(--k)}.tb.g:focus-visible,.tb.o:focus-visible{outline-color:var(--n)}
+.kpl{position:relative;padding:4px 0 34px;margin-bottom:22px;color:#fff}
+.kpl::before{content:"";position:absolute;z-index:-1;inset:-120px -100vw 8px;background:var(--d);transform:skewY(-1.1deg)}
+.kpl p{color:#c3d6df;margin:0}.kpl h1+p{margin-top:10px!important}.kpl p+h1{margin-top:6px}.kpl :focus-visible{outline-color:var(--k)}
+.rumus,.fb,.op button,.hsl div{border-radius:0}
+/* beranda */
+.malam{background:linear-gradient(#071624 0,#0b2537 34vh,#12414f 68vh,#1a5a60 100vh) var(--d);color:#fff}
+.malam main{max-width:1480px;padding-block:24px 0}
+.mlm{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
+.gedung{overflow:visible;border-radius:0;height:calc(100vh - 24px);min-height:600px;pointer-events:none}.gedung a{pointer-events:auto}
+.gedung a:hover rect.hov,.gedung a:focus-visible rect.hov{stroke:#fff;stroke-width:4}
+.kanan{display:flex;flex-direction:column;gap:14px;padding-bottom:24px;position:relative}
+.malam .misi1{background:#12304a;padding:26px 26px 28px;--pt:52px}.malam .misi1 h1{font-size:clamp(30px,3vw,42px);margin:8px 0 12px;padding-right:20px}.malam .misi1 p{color:#c3d6df}.malam .misi1 .dr{color:var(--k);font-weight:600;padding-right:40px}
+.info{background:rgba(9,30,46,.95);clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),calc(100% - 46px) 100%,0 100%)}
+.info section{padding:16px 26px}.info section+section{border-top:1px solid #234459}.info h2{font-size:20px;margin-bottom:4px}.info p{margin:0;color:#c3d6df;font-size:16px}.info a{color:#fff;font-weight:600}.info .bar{background:#234459;border-radius:0;height:8px;margin:10px 0}.info .bar i{background:#d5e6ee}
+.info .sj{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.info .har i{height:12px;border-radius:0;box-shadow:none;background:#234459}.info .har .ada i{background:#d5e6ee}.info .har{color:#c3d6df;margin-top:10px}
+.atap{display:none}
+@media(max-width:1180px){.mlm{grid-template-columns:minmax(0,1fr) 320px;gap:24px}.malam .misi1,.info section{padding-inline:20px}}
+@media(max-width:1000px){.mlm{grid-template-columns:minmax(0,1fr)}.gedung{height:auto;min-height:0}.kanan{order:-1}}
+@media(max-width:760px){
+ h1{font-size:32px}.atas{background:var(--d);position:relative;z-index:2}
+ .sisi{background:var(--d);color:#a9c6cf;box-shadow:none}.sisi nav a{clip-path:none;color:#a9c6cf}.sisi nav a.on{background:none;color:#fff}.sisi nav a:hover{background:none}
+ .kpl{padding-top:0}.malam main{padding:16px 16px 0}.mlm{display:flex;flex-direction:column;align-items:stretch;gap:0}.kanan{display:contents}.malam .misi1{order:-2}.mlm>.pbr{order:-1}.info{margin:16px 0}
+ .menara{background:#0b2233;border-radius:0;padding:5px;gap:5px}.atap{display:block;width:100%;margin-top:10px;overflow:visible}
+}
+@media(prefers-reduced-motion:no-preference){.asap path{animation:asap 9s linear infinite}.asap path:nth-child(2){animation-delay:-3s}.asap path:nth-child(3){animation-delay:-6s}@keyframes asap{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.55}100%{transform:translate(120px,-90px) scale(1.7);opacity:0}}}
+.asap path{transform-box:fill-box;transform-origin:center;opacity:.35}
+/* pembuka dan musik */
+.sisi .msk{border:0;background:none;color:#a9c6cf;display:flex;gap:12px;align-items:center;min-height:48px;padding:0 14px;font-weight:600;text-align:left;margin-top:auto}.sisi .msk:hover{color:#fff}.sisi .msk+.aku{margin-top:0}
+.msk svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.msk .gt{display:none}.msk.bunyi .gt{display:inline}.msk.bunyi .cr{display:none}.sisi .msk .cr,.atas .msk .cr{margin:0}
+.atas .msk{border:0;background:none;color:#fff;display:grid;place-items:center;width:48px;height:48px;margin:-8px 0}.atas .msk svg{width:26px;height:26px}
+@media(max-width:760px){.sisi .msk{display:none}}
+.kunci,.kunci body{overflow:hidden}#gerbang :focus-visible{outline-color:#ffd166}
+#gerbang{position:fixed;inset:0;z-index:99;display:grid;place-items:center;color:#d5e6ee}
+.pintu{position:absolute;inset:0}.pintu i{position:absolute;inset:0;background:repeating-linear-gradient(#0a1f2f 0 34px,#0d2638 34px 66px,#061522 66px 70px)}
+.pintu.ki i{clip-path:polygon(0 0,60.3% 0,40.3% 100%,0 100%)}.pintu.ka i{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}
+.tgh{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px;max-width:100%}.tgh>svg{display:block;height:min(70vh,660px);max-width:100%;overflow:visible;cursor:pointer}
+.tbl{display:flex;flex-direction:column;align-items:center;gap:4px}.tbl .tb{font-size:20px;min-height:54px;padding:0 30px}.tp{border:0;background:none;color:#c3d6df;min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}.tp:hover{color:#fff}
+#gerbang .ny,.sinar{opacity:0}.kbl{fill:none;stroke:#1b3b50;stroke-width:9;stroke-linejoin:round}.ars{stroke:#ffb066;stroke-dasharray:100;stroke-dashoffset:100}.lmp{fill:#1b3b50}.tuas{transform-origin:320px 914px}
+.jalan .tuas{transform:scaleY(-1);transition:transform .16s cubic-bezier(.5,0,.9,.6)}.jalan .lmp{fill:#ffb066;transition:fill 0s .16s}
+@media(prefers-reduced-motion:no-preference){
+ .jalan .ars{stroke-dashoffset:0;transition:stroke-dashoffset .68s .2s linear}.jalan .sinar{opacity:1;transition:opacity 1.4s .9s}
+ #gerbang.jalan .ny{animation:nyl .42s both steps(1,end)}@keyframes nyl{0%{opacity:0}12%{opacity:.8}24%{opacity:.15}45%{opacity:1}58%{opacity:.4}72%,100%{opacity:1}}
+ .buka .tgh{opacity:0;transform:scale(1.06);transition:.28s ease-in}.pintu{transition:transform .85s .1s cubic-bezier(.7,0,.25,1)}.buka .pintu{filter:drop-shadow(0 0 14px #f58a2c)}.buka .ki{transform:translateX(-64%)}.buka .ka{transform:translateX(64%)}
+}
+@media(prefers-reduced-motion:reduce){#gerbang.jalan .ny,.jalan .sinar{opacity:1}.jalan .ars{stroke-dashoffset:0}#gerbang.buka{opacity:0;transition:opacity .3s}}
 </style>
 </head>
 <body>
+<script src="gambar.js"></script>
+<script src="pembuka.js"></script>
 <div class="atas" id="atas"></div>
 <div class="app"><aside class="sisi" id="sisi"></aside><main id="isi" tabindex="-1"></main></div>
 <div id="kabar" class="srl" role="status"></div>
@@ -135,7 +196,6 @@ const aliran = v => { const n = 9; return `<svg viewBox="0 0 600 70" class="gf" 
 const gelombang = (a, f) => `<svg viewBox="0 0 600 160" class="gf" aria-hidden="true"><path d="M0 80H600" class="gsp"/><path d="M${Array.from({ length: 201 }, (_, i) => `${i * 3} ${(80 - 70 * a * Math.sin(2 * Math.PI * f * i / 200 * .06)).toFixed(1)}`).join('L')}" class="gpv"/><text x="8" y="152">60 ms</text></svg>`;
 const bitLampu = x => `<svg viewBox="0 0 600 96" class="gf" aria-hidden="true">${[7, 6, 5, 4, 3, 2, 1, 0].map((b, i) => `<circle cx="${40 + i * 74}" cy="36" r="24" fill="${x >> b & 1 ? '#f58a2c' : '#a9c6cf'}"/><text x="${40 + i * 74}" y="84" text-anchor="middle">${2 ** b}</text>`).join('')}</svg>`;
 </script>
-<script src="gambar.js"></script>
 <script src="materi/ruang.js"></script>
 <script src="materi/gardu.js"></script>
 <script src="materi/panel.js"></script>
@@ -211,17 +271,35 @@ const jatah = () => { const { inti } = rute(), id = inti.flatMap(([r, l]) => MAT
 const ruang = id => RUANG.find(r => r.id == id), kabari = t => { $('kabar').textContent = ''; setTimeout(() => $('kabar').textContent = t, 30); };
 
 /* ---------- gambar pabrik ---------- */
-const redup = s => s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/g, (_, a, h) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), l = (.3 * c[0] + .59 * c[1] + .11 * c[2]) / 255, x = [16, 47, 69], y = [61, 108, 135]; return `${a}="rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * l))})"`; });
+const redup = s => s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/g, (_, a, h) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), l = (.3 * c[0] + .59 * c[1] + .11 * c[2]) / 255, x = [11, 31, 46], y = [44, 80, 101]; return `${a}="rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * l))})"`; });
 const isiRuang = i => { const r = RUANG[i].id, g = GAMBAR.RUANG[i]; return mulai(r) ? g[0] + g[1] + GAMBAR.ORANG[i] : redup(g[0]); };
-const papan = (i, x, y, w, h) => { const r = RUANG[i], n = jmlLulus(r.id), j = mulai(r.id), telat = jatuh().some(k => MISI[k.split('-')[0]].r == r.id), bg = n ? '#fff3dc' : j ? '#f58a2c' : '#17384f', fg = n || j ? '#0e2a3f' : '#cfe3ee';
+const papan = (i, x, y, w, h) => { const r = RUANG[i], n = jmlLulus(r.id), j = mulai(r.id), telat = jatuh().some(k => MISI[k.split('-')[0]].r == r.id), bg = n ? '#fff3dc' : j ? '#f58a2c' : '#0d2739', fg = n || j ? '#0e2a3f' : '#a9c0cd';
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/><text x="${x + 12}" y="${y + h / 2 + 6}" font-family="Judul" font-size="17" fill="${fg}">${r.n}</text>${telat ? `<path d="M${x + w - 116} ${y + 22}l9 -16l9 16Z" fill="#b93419"/>` : ''}${[0, 1, 2, 3].map(k => `<rect x="${x + w - 88 + k * 20}" y="${y + h / 2 - 7}" width="14" height="14" rx="3" fill="${lulus(r.id, k) ? '#d2600a' : 'none'}" stroke="${fg}" stroke-width="2"/>`).join('')}`; };
 const labelRuang = i => `${RUANG[i].n}, ${jmlLulus(RUANG[i].id)} dari 4 level lulus`;
+/* kawasan industri di kejauhan: tiga lapis siluet, makin jauh makin menyatu dengan langit */
+const siluet = (benih, warna, alas, skala, x0, x1) => {
+  let a = benih; const R = () => (a = (a * 16807) % 2147483647) / 2147483647, p = []; let x = x0;
+  const kotak = (x, w, h) => p.push(`M${x.toFixed(0)} ${alas}v${-h.toFixed(0)}h${w.toFixed(0)}v${h.toFixed(0)}Z`);
+  while (x < x1) { const k = Math.floor(R() * 7), h = (90 + R() * 130) * skala, w = (46 + R() * 60) * skala;
+    if (k == 0) { const n = 2 + Math.floor(R() * 3); for (let i = 0; i < n; i++) { const t = h * (1 + R() * .9), l = 15 * skala; kotak(x + i * l * 2.1, l, t); kotak(x + i * l * 2.1 - 4 * skala, l + 8 * skala, t * .62); p.push(`M${x + i * l * 2.1} ${alas - t}a${l / 2} ${l / 2} 0 0 1 ${l} 0Z`); } kotak(x - 6 * skala, n * 32 * skala, h * .3); x += n * 34 * skala; }
+    else if (k == 1) { kotak(x + w * .3, 13 * skala, h * 2.2); kotak(x + w * .3 - 3 * skala, 19 * skala, 9 * skala + h * 1.8); kotak(x, w, h * .45); x += w * 1.05; }
+    else if (k == 2) { const c = w * .5; p.push(`M${x} ${alas}v${-h * .5}a${c} ${c * .5} 0 0 1 ${w} 0v${h * .5}Z`); x += w * 1.12; }
+    else if (k == 3) { const g = w * .34; for (let i = 0; i < 3; i++) p.push(`M${x + i * g} ${alas}v${-h * .5}l${g} ${-h * .2}v${h * .7}Z`); x += g * 3.1; }
+    else if (k == 4) { const t = h * 1.7, b = 13 * skala; p.push(`M${x} ${alas}L${x + b} ${alas - t}h${b * .6}L${x + b * 2.6} ${alas}h${-b * .5}L${x + b * 1.3} ${alas - t * .8}L${x + b * .5} ${alas}Z`); kotak(x + b * .2, b * 2.2, 4 * skala); p.push(`M${x - b} ${alas - t}h${b * 7}v${5 * skala}h${-b * 7}Z`); x += b * 6; }
+    else if (k == 5) { p.push(`M${x} ${alas}q${w * .22} ${-h * .6} ${w * .12} ${-h * 1.15}h${w * .76}q${-w * .1} ${h * .55} ${w * .12} ${h * 1.15}Z`); x += w * 1.1; }
+    else { kotak(x, w * 1.3, h * .55); kotak(x + w * .2, w * .4, h * .8); x += w * 1.35; } x += R() * 12 * skala; }
+  return `<path d="${p.join('')}" fill="${warna}"/>`; };
+const LATAR = siluet(77, '#1b5364', 880, 2.1, -1700, 2700) + siluet(4021, '#144254', 880, 1.55, -1700, 2700) + siluet(918, '#0c2a3b', 880, .85, -1700, 2700);
+const ASAP = (x, y) => `<g class="asap">${[0, 1, 2].map(i => `<path d="M${x - 16 + i * 6} ${y - 14 - i * 18}a18 18 0 0 1 10 -30a24 24 0 0 1 44 4a16 16 0 0 1 -4 30Z" fill="#3d6c78"/>`).join('')}</g>`;
 function gedung() {
-  let s = GAMBAR.LANGIT, atas = 0;
-  for (let f = 0; f < 4; f++) { const y = 872 - f * 181, n = mulai(RUANG[f * 2].id) || mulai(RUANG[f * 2 + 1].id); if (n) atas = f + 1; s += `<rect x="74" y="${y - 175}" width="42" height="175" fill="${n ? '#f7b974' : '#17384f'}"/><path d="M84 ${y}V${y - 175}M106 ${y}V${y - 175}${Array.from({ length: 10 }, (_, k) => `M84 ${y - 12 - k * 17}H106`).join('')}" stroke="${n ? '#8a5a2c' : '#3d6c87'}" stroke-width="4" fill="none"/>`; }
+  const hidup = i => mulai(RUANG[i].id), ada = RUANG.some((_, i) => hidup(i));
+  let s = `<defs><radialGradient id="cy"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".62"/><stop offset=".45" stop-color="#f58a2c" stop-opacity=".2"/><stop offset="1" stop-color="#f58a2c" stop-opacity="0"/></radialGradient><linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7a7c" stop-opacity="0"/><stop offset="1" stop-color="#2a7a7c" stop-opacity=".5"/></linearGradient></defs>${LATAR}<rect x="-1700" y="640" width="4400" height="240" fill="url(#kb)"/>`, atas = 0;
+  RUANG.forEach((r, i) => { if (hidup(i)) s += `<ellipse cx="${i % 2 ? 846 : 78}" cy="${785 - (i >> 1) * 181}" rx="230" ry="190" fill="url(#cy)"/>`; });
+  s += `<rect x="-1700" y="878" width="4400" height="1600" fill="#081a29"/>` + (hidup(0) || hidup(1) ? `<path d="M${hidup(0) ? 90 : 480} 880H${hidup(1) ? 836 : 476}L${hidup(1) ? 990 : 540} 960H${hidup(0) ? -70 : 420}Z" fill="#f58a2c" opacity=".17"/>` : '') + ASAP(660, 74) + ASAP(706, 98) + GAMBAR.LANGIT.slice(GAMBAR.LANGIT.indexOf('<rect x="640" y="66"')).replaceAll('#d9482b', '#5a3340').replace(/(<rect x="6[49]0"[^>]*fill=")#fff3dc/g, '$1#8a7f7c');
+  for (let f = 0; f < 4; f++) { const y = 872 - f * 181, n = mulai(RUANG[f * 2].id) || mulai(RUANG[f * 2 + 1].id); if (n) atas = f + 1; s += `<rect x="74" y="${y - 175}" width="42" height="175" fill="${n ? '#f7b974' : '#0d2739'}"/><path d="M84 ${y}V${y - 175}M106 ${y}V${y - 175}${Array.from({ length: 10 }, (_, k) => `M84 ${y - 12 - k * 17}H106`).join('')}" stroke="${n ? '#8a5a2c' : '#2a4d63'}" stroke-width="4" fill="none"/>`; }
   RUANG.forEach((r, i) => { const x = 124 + i % 2 * 356, y = 697 - (i >> 1) * 181; s += `<a href="#ruang-${r.id}" aria-label="${labelRuang(i)}"><svg x="${x}" y="${y}" width="350" height="148" viewBox="0 0 350 156" preserveAspectRatio="none">${isiRuang(i)}</svg>${papan(i, x, y + 148, 350, 27)}<rect class="hov" x="${x}" y="${y}" width="350" height="175" fill="transparent"/></a>`; });
-  s += `<path d="M834 878V170" stroke="#3d6c87" stroke-width="7"/>` + (atas ? `<path d="M834 878V${872 - (atas - 1) * 181 - 90}" stroke="#f58a2c" stroke-width="7"/>` : '') + GAMBAR.POHON;
-  return `<svg class="gedung" viewBox="0 24 900 916" role="group" aria-label="Pabrik dengan delapan ruang">${s}</svg><div class="menara">${[7, 6, 5, 4, 3, 2, 1, 0].map(i => `<a href="#ruang-${RUANG[i].id}" aria-label="${labelRuang(i)}"><svg viewBox="0 0 350 184" aria-hidden="true">${isiRuang(i)}${papan(i, 0, 156, 350, 28)}</svg></a>`).join('')}</div>`;
+  s += `<path d="M834 878V170" stroke="#2a4d63" stroke-width="7"/>` + (atas ? `<path d="M834 878V${872 - (atas - 1) * 181 - 90}" stroke="#f58a2c" stroke-width="7"/>` : '') ;
+  return `<svg class="gedung" viewBox="-30 -36 1010 1000" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Pabrik dengan delapan ruang">${s}</svg><svg class="atap" viewBox="0 0 360 96" aria-hidden="true"><g transform="translate(0 -190) scale(.33)">${LATAR}</g><rect x="0" y="86" width="360" height="10" fill="#24485e"/>${ada ? '<ellipse cx="180" cy="100" rx="200" ry="40" fill="url(#cy)"/>' : ''}</svg><div class="menara">${[7, 6, 5, 4, 3, 2, 1, 0].map(i => `<a href="#ruang-${RUANG[i].id}" aria-label="${labelRuang(i)}"><svg viewBox="0 0 350 184" aria-hidden="true">${isiRuang(i)}${papan(i, 0, 156, 350, 28)}</svg></a>`).join('')}</div>`;
 }
 
 /* ---------- mesin soal ---------- */
@@ -378,24 +456,26 @@ const DIBINGKAI = (() => { try { return self !== top; } catch { return true; } }
 const NAV = [['pabrik', 'Pabrik'], ['cari', 'Cari'], ['ulangan', 'Ulangan'], ['pustaka', 'Pustaka'], ['karier', 'Karier'], ['portofolio', 'Portofolio'], ['profil', 'Profil']];
 GAMBAR.IKON.Pustaka = 'M4 5c3-1 6-1 8 1c2-2 5-2 8-1v14c-3-1-6-1-8 1c-2-2-5-2-8-1ZM12 6v14';
 GAMBAR.IKON.Cari = 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13ZM15.5 15.5L20.5 20.5';
+const TMUSIK = isi => `<button type="button" class="msk" data-musik><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5V14.5H7.5L12 18.5V5.5L7.5 9.5Z"/><path class="gt" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cr" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>${isi}</button>`;
 const ikon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GAMBAR.IKON[n]}"/></svg>`, nama = () => HUB.ambil('profil/aku')?.nama || 'Teknisi baru';
 function rangka(h) { const j = jatuh().length, ak = ['ruang', 'misi', 'ujian', 'target'].includes(h) ? 'pabrik' : h;
-  $('sisi').innerHTML = `<a href="#pabrik" class="logo" aria-label="Xaelectro, ke pabrik"><svg class="logo" viewBox="-56 10 752 724" aria-hidden="true">${GAMBAR.LOGO}</svg></a><nav aria-label="Menu utama">${NAV.map(([k, n]) => `<a href="#${k}" class="${k == ak ? 'on' : ''}${k == 'cari' ? ' dk' : ''}"${k == ak ? ' aria-current="page"' : ''}>${ikon(n)}${n}${k == 'ulangan' && j ? `<b>${j}</b>` : ''}</a>`).join('')}</nav><div class="aku"><b>${esc(nama())}</b>${jabatan()}</div>`;
-  $('atas').innerHTML = `<svg viewBox="-16 -10 930 128" role="img" aria-label="Xaelectro">${GAMBAR.DATAR}</svg><div><span>${beruntun()} hari</span><a href="#cari" aria-label="Cari materi dan rumus">${ikon('Cari')}</a></div>`; }
+  $('sisi').innerHTML = `<a href="#pabrik" class="logo" aria-label="Xaelectro, ke pabrik"><svg class="logo" viewBox="-56 10 752 724" aria-hidden="true">${GAMBAR.LOGO}</svg></a><nav aria-label="Menu utama">${NAV.map(([k, n]) => `<a href="#${k}" class="${k == ak ? 'on' : ''}${k == 'cari' ? ' dk' : ''}"${k == ak ? ' aria-current="page"' : ''}>${ikon(n)}${n}${k == 'ulangan' && j ? `<b>${j}</b>` : ''}</a>`).join('')}</nav>${TMUSIK('<span></span>')}<div class="aku"><b>${esc(nama())}</b>${jabatan()}</div>`;
+  $('atas').innerHTML = `<svg viewBox="-16 -10 930 128" role="img" aria-label="Xaelectro">${GAMBAR.DATAR}</svg><div><span>${beruntun()} hari</span>${TMUSIK('')}<a href="#cari" aria-label="Cari materi dan rumus">${ikon('Cari')}</a></div>`; MUSIK.tombol(); }
 let indeks = null, katanya = '';
 const H = {
   pabrik() {
     const b = berikut(), j = jatuh(), sn = senin(), br = beruntun(), J = jatah(), tj = tujuan();
-    isi.innerHTML = `<div class="dua"><div>${gedung()}</div><div class="tum">
-<section class="misi1">${b ? `<div style="font-weight:600">${ruang(b.a).n}, level ${LEVEL[b.l]}</div><h1>${b.n}</h1><p>${b.m}</p><a class="tb lebar" href="${b.h}">${b.h.startsWith('#ujian') ? 'Mulai ujian' : b.s ? 'Lanjut dari langkah ' + LANGKAH[b.s] : totalLulus() || mulai(b.a) ? 'Lanjut misi' : 'Mulai misi pertama'}</a>` : `<h1>Seluruh pabrik sudah kamu kuasai</h1><p>Jaga ingatanmu lewat ulangan, dan lengkapi portofoliomu.</p><a class="tb lebar" href="#ulangan">Buka ulangan</a>`}</section>
-<section class="kt"><h2>${!J.sisa ? 'Jalurmu tuntas' : J.lewat ? 'Tanggal target sudah lewat' : 'Target minggu ini'}</h2>${J.sisa && !J.lewat ? `<p style="margin:6px 0 8px"><b>${J.ini} dari ${J.perlu} misi</b></p><div class="bar" style="margin-bottom:12px"><i style="width:${Math.min(100, J.ini / J.perlu * 100)}%"></i></div>` : ''}<p class="sm" style="margin:6px 0 10px">${tj ? 'Jalur ' + tj.n : 'Semua materi'}, ${J.total - J.sisa} dari ${J.total} misi. ${J.sisa ? `Selesai sebelum ${tglPanjang(target().d)}.` : ''}</p><a href="#target">Atur target</a></section>
-<section class="kt"><h2>Ulangan hari ini</h2><p style="margin:6px 0 12px">${j.length ? `${j.length} soal lama perlu diingat lagi.` : 'Belum ada yang jatuh tempo.'}</p>${j.length ? '<a class="tb g lebar" href="#ulangan">Kerjakan ulangan</a>' : ''}</section>
-<section class="kt"><h2>${br ? br + ' hari beruntun' : 'Mulai hari pertamamu'}</h2><div class="har">${['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d, i) => `<div class="${HUB.ambil('hari/' + tambahHari(sn, i)) ? 'ada' : ''}"><i></i>${d}</div>`).join('')}</div></section>
-<section class="kt"><h2>Jabatan: ${jabatan()}</h2><p style="margin:6px 0 0">${(x => x ? `${x[0] - totalLulus()} level lagi menjadi ${x[1]}.` : 'Jabatan tertinggi di pabrik ini.')(JABATAN.find(x => x[0] > totalLulus()))}</p></section></div></div>`;
+    isi.innerHTML = `<div class="mlm"><div class="pbr">${gedung()}</div><div class="kanan">
+<section class="misi1">${b ? `<div class="dr">${ruang(b.a).n}, level ${LEVEL[b.l]}</div><h1>${b.n}</h1><p>${b.m}</p><a class="tb o lebar" href="${b.h}">${b.h.startsWith('#ujian') ? 'Mulai ujian' : b.s ? 'Lanjut dari langkah ' + LANGKAH[b.s] : totalLulus() || mulai(b.a) ? 'Lanjut misi' : 'Mulai misi pertama'}</a>` : `<h1>Seluruh pabrik sudah kamu kuasai</h1><p>Jaga ingatanmu lewat ulangan, dan lengkapi portofoliomu.</p><a class="tb o lebar" href="#ulangan">Buka ulangan</a>`}</section>
+<div class="info">
+<section><h2>Ulangan hari ini</h2><div class="sj"><p>${j.length ? `${j.length} soal lama perlu diingat lagi.` : 'Belum ada yang jatuh tempo.'}</p>${j.length ? '<a href="#ulangan">Kerjakan</a>' : ''}</div></section>
+<section><h2>${!J.sisa ? 'Jalurmu tuntas' : J.lewat ? 'Tanggal target sudah lewat' : `Minggu ini ${J.ini} dari ${J.perlu} misi`}</h2>${J.sisa && !J.lewat ? `<div class="bar"><i style="width:${Math.min(100, J.ini / J.perlu * 100)}%"></i></div>` : ''}<div class="sj"><p>${tj ? 'Jalur ' + tj.n : 'Semua materi'}, ${J.total - J.sisa} dari ${J.total} misi.${J.sisa ? ` Selesai sebelum ${tglPanjang(target().d)}.` : ''}</p><a href="#target">Atur</a></div></section>
+<section><h2>${br ? br + ' hari beruntun' : 'Mulai hari pertamamu'}</h2><div class="har">${['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d, i) => `<div class="${HUB.ambil('hari/' + tambahHari(sn, i)) ? 'ada' : ''}"><i></i>${d}</div>`).join('')}</div></section>
+<section><h2>${jabatan()}</h2><p>${(x => x ? `${x[0] - totalLulus()} level lagi menjadi ${x[1]}.` : 'Jabatan tertinggi di pabrik ini.')(JABATAN.find(x => x[0] > totalLulus()))}</p></section></div></div></div>`;
   },
   ruang(id) {
     const r = ruang(id), i = RUANG.indexOf(r); if (!r) return H.pabrik(); const ms = MATERI[id];
-    isi.innerHTML = `<p><a href="#pabrik">Kembali ke pabrik</a></p><div class="tum" style="max-width:900px"><div class="gbr"><svg viewBox="0 0 350 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${isiRuang(i)}</svg></div><div><h1>${r.n}</h1><p style="margin:6px 0 0">${r.t}, dari Dasar sampai Expert.</p></div>
+    isi.innerHTML = `<p><a href="#pabrik">Kembali ke pabrik</a></p><h1>${r.n}</h1><p>${r.t}, dari Dasar sampai Expert.</p><div class="tum" style="max-width:900px"><div class="gbr"><svg viewBox="0 0 350 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${isiRuang(i)}</svg></div>
 ${LEVEL.map((l, k) => { const ls = lulus(id, k); const mm = ms.filter(m => m.lv == k); return `<section class="lv ${ls ? 'sel' : ''}"><header><h2>${l}</h2><a class="tb ${mm.every(m => selesai(m.id)) && !ls ? 'o' : 'g'}" href="#ujian-${id}-${k}">${ls ? 'Ujian lagi' : 'Ujian level'}</a></header><ul class="dft">${mm.map(m => `<li><a href="#misi-${m.id}">${m.n}${selesai(m.id) ? '<span class="ok">Selesai</span>' : '<span>Buka</span>'}</a></li>`).join('')}</ul></section>`; }).join('')}
 <p class="sm">Sudah paham isinya? Langsung ambil ujian levelnya: 10 soal, minimal 8 benar, lalu satu perbaikan.</p></div>`;
   },
@@ -463,12 +543,15 @@ ${LEVEL.map((l, k) => { const ls = lulus(id, k); const mm = ms.filter(m => m.lv 
     const s = HUB.status();
     isi.innerHTML = `<h1>Profil</h1><div class="tum" style="max-width:760px;margin-top:18px"><section class="kt"><h2 style="margin-bottom:12px">Nama di pabrik</h2><form class="frm" id="fn"><label>Nama<input id="nm" maxlength="30" value="${esc(HUB.ambil('profil/aku')?.nama || '')}"></label><button class="tb">Simpan nama</button><p role="status" id="nP" style="margin:0"></p></form></section>
 <section class="kt"><h2 style="margin-bottom:8px">Akun</h2>${s.masuk ? `<p style="overflow-wrap:anywhere">${esc(s.email)}</p><p>${{ jalan: 'Sedang menyamakan progres.', tunggu: 'Perubahan segera dikirim.', gagal: 'Server belum terjangkau. Progres aman di perangkat ini dan dikirim lagi otomatis.' }[s.st] || 'Progres tersimpan di akunmu.'}</p><button class="tb g" id="kl">Keluar</button>` : DIBINGKAI ? '<p>Ini versi pratinjau. Progres tersimpan di browser ini saja. Login aktif di versi web yang dipasang di GitHub Pages.</p>' : `<p>Progres sekarang tersimpan di perangkat ini. Masuk supaya sama di HP dan laptop. Akun TOEIC Hunter kamu bisa dipakai.</p>${s.st == 'habis' ? '<div class="fb nt" style="margin-bottom:12px"><p>Sesi habis. Masuk lagi.</p></div>' : ''}<form class="frm" id="fa"><label>Email<input type="email" id="em" autocomplete="username" required></label><label>Password<input type="password" id="pw" autocomplete="current-password" minlength="6" required></label><div class="brs"><button class="tb" value="masuk">Masuk</button><button class="tb g" value="daftar">Daftar akun baru</button></div></form>`}<p role="status" id="aP" style="margin:12px 0 0;font-weight:600"></p></section>
+<section class="kt"><h2 style="margin-bottom:12px">Musik dan pembuka</h2><div class="gs"><label><span>Volume musik</span><input type="range" id="vm" min="0" max="1" step=".05" value="${MUSIK.vol}"></label></div><p class="sm">Di halaman belajar musiknya otomatis lebih pelan.</p><button class="tb g" id="pb">Putar pembuka lagi</button></section>
 <section class="kt"><h2 style="margin-bottom:8px">Kemajuan</h2><table>${RUANG.filter(r => MATERI[r.id]).map(r => `<tr><td>${r.n}</td><td>${MATERI[r.id].filter(m => selesai(m.id)).length} dari ${MATERI[r.id].length} misi</td><td>${jmlLulus(r.id)} dari 4 level</td></tr>`).join('')}</table></section>
-<div class="krd"><p>Latihan ini memberi pengetahuan, bukan sertifikat kompetensi. Pekerjaan panel bertegangan, rangkaian keselamatan, dan area ledakan butuh praktik dengan pendampingan.</p><p>Sumber materi dan lisensinya ada di <a href="#pustaka">Pustaka</a>. Font Protest Strike dan Figtree, SIL Open Font License.</p></div></div>`;
+<div class="krd"><p>Latihan ini memberi pengetahuan, bukan sertifikat kompetensi. Pekerjaan panel bertegangan, rangkaian keselamatan, dan area ledakan butuh praktik dengan pendampingan.</p><p>Sumber materi dan lisensinya ada di <a href="#pustaka">Pustaka</a>. Font Protest Strike dan Figtree, SIL Open Font License. Musik dan efek suara dibuat khusus untuk web ini, dengan rekaman alat musik FluidR3 GM karya Frank Wen, lisensi MIT.</p></div></div>`;
+    $('vm').oninput = e => MUSIK.vol = +e.target.value; $('pb').onclick = () => { MUSIK.henti(); location.hash = 'pabrik'; pembuka(); };
     $('fn').onsubmit = e => { e.preventDefault(); HUB.tulis('profil/aku', { nama: $('nm').value.trim() }); rangka('profil'); $('nP').textContent = 'Nama tersimpan.'; };
     if (s.masuk) $('kl').onclick = () => HUB.keluar(); else if ($('fa')) $('fa').onsubmit = async e => { e.preventDefault(); const b = [...e.target.querySelectorAll('button')], d = e.submitter?.value == 'daftar', p = t => { if ($('aP')) $('aP').textContent = t; }; b.forEach(x => x.disabled = true); p(d ? 'Membuat akun…' : 'Masuk…'); try { if (d) { if (!await HUB.daftar($('em').value.trim(), $('pw').value)) p('Cek emailmu untuk konfirmasi, lalu masuk.'); } else await HUB.masuk($('em').value.trim(), $('pw').value); } catch (x) { p(HUB.arti(x)); } b.forEach(x => x.disabled = false); };
   }
 };
+Object.entries(H).forEach(([k, f]) => { H[k] = (...a) => { f.apply(H, a); const mlm = !!isi.querySelector('.mlm'); document.body.classList.toggle('malam', mlm); if (mlm || isi.querySelector('.kpl')) return; const h = document.createElement('header'); h.className = 'kpl'; while (isi.firstElementChild && /^(P|H1)$/.test(isi.firstElementChild.tagName)) h.append(isi.firstElementChild); isi.prepend(h); }; });
 Object.values(MISI).forEach(m => { m.r2 = MATERI[m.r].find(x => x.id == m.id).r; });
 function tuntas(m, bukti, ujian) { HUB.tulis('porto/' + m.id, { t: hariIni(), b: bukti.slice(0, 600) }); catat(); if (!ujian && !selesai(m.id)) HUB.tulis('misi/' + m.id, { t: hariIni() }); kabari('Perbaikan berhasil'); }
 let hal = '';
